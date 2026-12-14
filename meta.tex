@@ -1,0 +1,45 @@
+% Dane dokumentu
+\newcommand{\thesistitle}{Query-Based Subscription for E-Commerce Data Synchronization}
+\newcommand{\authorname}{Jerzy Andrzejewski}
+\newcommand{\authorid}{4142392}
+\newcommand{\degreeprogram}{Master's Thesis in Software Engineering}
+\newcommand{\advisorname}{Aslak Johansen}
+\newcommand{\handindate}{May 2027}
+
+% Strona tytułowa wzorowana na example_thesis1 (SDU)
+\newcommand{\maketitlepage}{%
+\begin{titlingpage}
+    \centering
+    \vspace*{2.2cm}
+
+    {\Huge\bfseries \thesistitle \par}
+    
+    \vspace{1.8cm}
+    
+    {\Large \authorname \quad \texttt{\authorid} \par}
+    
+    \vspace{1.4cm}
+    
+    {\large \degreeprogram \par}
+    \vspace{0.35cm}
+    {\large Advisor: \advisorname \par}
+    \vspace{0.35cm}
+    {\large \handindate \par}
+    
+    \vfill
+    
+    % Wrzuć wektorowe logo SDU (sdu-logo.pdf) do katalogu figures/
+    \IfFileExists{figures/sdu-logo.pdf}{%
+        \includegraphics[width=0.55\textwidth]{figures/sdu-logo.pdf}%
+    }{%
+        {\Huge\bfseries SDU}%
+    }
+    
+    \vspace{0.8cm}
+    
+    {\large The Maersk Mc-Kinney Moller Institute \par}
+    {\large University of Southern Denmark \par}
+    
+    \vspace*{1cm}
+\end{titlingpage}
+}

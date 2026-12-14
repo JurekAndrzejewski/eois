@@ -1,0 +1,62 @@
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{dirtytalk}          % \say quotation
+\usepackage{marginnote}         % margin notes
+\usepackage{amsfonts}           % \mathbb
+\usepackage{amsmath}            % aligned environment
+\usepackage{booktabs}           % profesjonalne tabele (\toprule, \midrule, \bottomrule)
+\usepackage{listings}           % listingi kodu bez potrzeby -shell-escape / Pygments
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{glossaries}         % słownik pojęć i skrótów (sekcja 4.3 report-writing.pdf)
+
+% tikz
+\usepackage{tikz}
+\usetikzlibrary{patterns, matrix, decorations, decorations.pathreplacing, shapes, fit, calc}
+
+% Konfiguracja listings (styl kodu zgodny z report-writing.pdf)
+\lstset{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{teal}\itshape,
+  stringstyle=\color{olive},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=8pt,
+  frame=single,
+  breaklines=true,
+  captionpos=b
+}
+
+% Oryginalne makra semantyczne Aslaka Johansena
+\newcommand{\varname}[1]{\texttt{\textcolor{teal}{#1}}}
+\newcommand{\typename}[1]{\texttt{\textcolor{purple}{#1}}}
+\newcommand{\classname}[1]{\typename{#1}}
+\newcommand{\methodname}[1]{\texttt{\textcolor{blue}{#1}}}
+\newcommand{\funcname}[1]{\methodname{#1}}
+\newcommand{\packagename}[1]{\texttt{#1}}
+\newcommand{\filename}[1]{\texttt{#1}}
+\newcommand{\keywordname}[1]{\texttt{#1}}
+\newcommand{\valuename}[1]{\texttt{#1}}
+\newcommand{\commandname}[1]{\texttt{#1}}
+\newcommand{\conceptname}[1]{\texttt{\textcolor{purple}{#1}}}
+\newcommand{\regname}[1]{\texttt{#1}}
+\newcommand{\instname}[1]{\texttt{#1}}
+
+\newcommand{\textdesc}[1]{\textit{\textbf{#1}}}
+\newcommand{\descitem}[1]{\item \textdesc{#1}}
+\newcommand{\subpart}[1]{\textcolor{teal}{$\vartriangleright$} #1}
+\newcommand{\quoted}[1]{\textsl{\say{#1}}}
+\newcommand{\term}[1]{\textsl{#1}}
+\newcommand{\highlight}[1]{\textcolor{olive}{#1}}
+
+% Bezpośrednie wstawianie grafik wektorowych (PDF) z katalogu figures/
+\newcommand{\includeVector}[2][1.0]{%
+  \includegraphics[scale=#1]{./figures/#2.pdf}%
+}
+\newcommand{\includeVectorWidth}[2][\textwidth]{%
+  \includegraphics[width=#1]{./figures/#2.pdf}%
+}
+
+\input{meta.tex}

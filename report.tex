@@ -1,0 +1,60 @@
+% !TEX program = lualatex
+\documentclass[a4paper, oneside]{memoir}
+
+\usepackage[colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\input{shared.tex}
+\sloppy
+% biblatex setup
+\usepackage[
+  backend=biber,
+  style=ieee,
+  sorting=none
+]{biblatex}
+\addbibresource{references.bib}
+
+% styling (oryginalne ustawienia Aslaka)
+\setsecnumdepth{subsubsection}
+\setlength{\parskip}{2mm}
+\setlength{\parindent}{0mm}
+
+\begin{document}
+
+% Front matter
+\frontmatter
+\maketitlepage
+
+\input{report/00_abstract.tex}
+\newpage
+
+\setcounter{tocdepth}{2}
+\tableofcontents*
+\newpage
+
+\listoffigures*
+\newpage
+
+\listoftables*
+\newpage
+
+% Main matter
+\mainmatter
+\input{report/01_introduction.tex}
+\input{report/02_process.tex}
+\input{report/03_related_work.tex}
+\input{report/04_requirements.tex}
+\input{report/05_analysis.tex}
+\input{report/06_design.tex}
+\input{report/07_implementation.tex}
+\input{report/08_evaluation.tex}
+\input{report/09_discussion.tex}
+\input{report/10_future_work.tex}
+\input{report/11_conclusion.tex}
+
+% Back matter
+\appendix
+\input{report/appendix_slr.tex}
+
+\backmatter
+\printbibliography
+
+\end{document}
