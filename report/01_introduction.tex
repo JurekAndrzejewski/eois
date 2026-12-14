@@ -1,94 +1,100 @@
 \chapter{Introduction}\label{ch:introduction}
-Modern e-commerce\textcolor{red}{TODO reference} systems function as a distributed ecosystems of microservices, which require continuous exchange of up-to-date information about products between suppliers, warehouses, centralized sales management systems and external sales channel. In contrast to classic web applications, in which clients retrieve the data on demand using pull-style requests, automated multi-channel sales systems require instantaneous change propagation (push) to all relevant receiving systems. Delays or inconsistencies in price and stock synchronization lead to loss of competiteveness of offers or sales of articles that are unavailable in the warehouse.
+% pre: Reader has read the abstract and table of contents.
+% post: Reader understands the industrial context, problem statement, research questions, approach, terminology, and report structure.
 
-This master's thesis examines architectural trade-offs between traditional event-based synchronization utilizing HTTP callbacks (webhooks)\textcolor{red}{TODO reference?} and a proposed architecture based on query-driven subscriptions. This project is being implemented in cooperation with polish company SuperMerchant S.A.\textcolor{red}{TODO reference}, developing software used to manage sales in reseller model. By combining a systematic literature review and experimental evaluation of two prototypes in controlled containerized environment, this study defines performance, resource, and engineering limitations of both approaches. The subsequent sections of this chapter present industrial context of this project, adopted work methodology, key terminology used in the report and a guide to the structure of the entire work.
+Modern e-commerce\textcolor{red}{TODO reference} systems function as distributed ecosystems of microservices, which require continuous exchange of up-to-date information about products between suppliers, warehouses, centralized sales management systems, and external sales channels. In contrast to classic web applications, in which clients retrieve data on demand using pull-style requests, automated multi-channel sales systems require instantaneous change propagation (\term{push}) to all relevant receiving systems. Delays or inconsistencies in price and stock synchronization lead to a loss of competitiveness of offers or sales of articles that are unavailable in the warehouse.
+
+This master's thesis examines architectural trade-offs between traditional event-based synchronization utilizing HTTP callbacks (\term{webhooks})\textcolor{red}{TODO reference?} and a proposed architecture based on \term{query-driven subscriptions}. This project is being implemented in cooperation with the Polish company SuperMerchant S.A.\textcolor{red}{TODO reference}, developing software used to manage sales in the reseller model. By combining a systematic literature review and an experimental evaluation of two prototypes in a controlled containerized environment, this study defines the performance, resource, and engineering limitations of both approaches. The subsequent sections of this chapter present the industrial context of this project, the adopted work methodology, key terminology used in the report, and a guide to the structure of the entire work.
+
 \section{Industrial Collaboration and Domain Context}\label{sec:intro:collaboration}
-This thesis is being conducted in collaboration with SuperMerchant S.A., polish company from the e-commerce field currently developing PIM\textcolor{red}{TODO reference}/OMS\textcolor{red}{TODO reference} system for their in-house needs to manage multi-channel resales. In the developed software, this company acts as intermediary, selling products from numerous independent suppliers and warehouses to external sales platform in whole Europe. From the software engineering perspective, this environment has characteristics of a brownfield type system, in which central processing layer must integrate with heterogeneous interfaces from external providers as well as an always growing number of internal and external customers.
+This thesis is being conducted in collaboration with SuperMerchant S.A., a Polish company from the e-commerce field currently developing a PIM\textcolor{red}{TODO reference}/OMS\textcolor{red}{TODO reference} system for their in-house needs to manage multi-channel resales. In the developed software, this company acts as an intermediary, selling products from numerous independent suppliers and warehouses to external sales platforms across Europe. From the software engineering perspective, this environment has the characteristics of a brownfield-type system, in which a central processing layer must integrate with heterogeneous interfaces from external providers as well as an ever-growing number of internal and external customers.
 
-The specification of the data in reselling is characterized by a high rate of changes in selected product attributes -- in particular purchase price, sale price and available stock, while maintaining stability of descriptive metadata, such as names, categories, or technical descriptions. Streams of updates from suppliers are emitted irregularly, often generating sudden spikes in load during batch imports of price-lists or cyclic stock synchronization. In response to every meaningful update from the supplier, system needs to recalculate the margin and update affected offers on the sales channels to avoid selling below the purchase prices, as well as cancelling the orders due to lack of stock.
+The specification of the data in reselling is characterized by a high rate of changes in selected product attributes---in particular purchase price, sale price, and available stock---while maintaining the stability of descriptive metadata, such as names, categories, or technical descriptions. Streams of updates from suppliers are emitted irregularly, often generating sudden spikes in load during batch imports of price lists or cyclic stock synchronization. In response to every meaningful update from the supplier, the system needs to recalculate the margin and update affected offers on the sales channels to avoid selling below purchase prices, as well as cancelling orders due to a lack of stock.
 
-The data flow of a typical e-commerce reseller has 3 steps explained below:
+The data flow of a typical e-commerce reseller has three steps explained below:
 \begin{enumerate}
-    \item{Product modification signal source:} seller produces a signal carrying data used to change the product in reseller’s database
-    \item{Database and processing layer:} this element acquires the signal, processes it, and stores the results in the database
-    \item{Database clients:} applications that use the data in the database for operations, such as marketplace updates or analytics.
+    \descitem{Product modification signal source:} The seller produces a signal carrying data used to change the product in the reseller's database.
+    \descitem{Database and processing layer:} This element acquires the signal, processes it, and stores the results in the database.
+    \descitem{Database clients:} Applications that use the data in the database for operations, such as marketplace updates or analytics.
 \end{enumerate}
 
-Direct involvement of the author in the design and implementation processes of the base system in the SuperMerchant S.A. provides deep insight into the actual operational requirements, volume of data, and architectural constraints encountered in industrial practice.
+Direct involvement of the author in the design and implementation processes of the base system at SuperMerchant S.A. provides deep insight into the actual operational requirements, volume of data, and architectural constraints encountered in industrial practice.
 
-\section{Problem statement}\label{sec:intro:statement}
+\section{Problem Statement}\label{sec:intro:statement}
 
-\subsection{Restrictions in traditional synchronization based on webhooks}\label{sec:intro:statement:restrictions}
-In the current production system in the SuperMerchant S.A., similarly to the most of the nowadays integration architectures in e-commerce, propagation of changes from the database layer to clients is being done using architecture based on REST APIs, HTTP callback requests (webhooks) and message brokers. In this model, central processing layer, publishes events after saving to database and dedicated dispatch mechanisms send HTTP POST requests to the registered endpoints of individual clients.
+\subsection{Restrictions in Traditional Synchronization Based on Webhooks}\label{sec:intro:statement:restrictions}
+In the current production system at SuperMerchant S.A., similarly to most modern integration architectures in e-commerce, propagation of changes from the database layer to clients is performed using an architecture based on REST APIs, HTTP callback requests (\term{webhooks}), and message brokers. In this model, the central processing layer publishes events after saving to the database, and dedicated dispatch mechanisms send \commandname{HTTP POST} requests to the registered endpoints of individual clients.
 
-Although the webhook approach allows for asynchronous functionality and is widely supported, in the environments with large number of consumers and diverse filtration rules it exposes three main engineering problems.
+Although the webhook approach allows for asynchronous functionality and is widely supported, in environments with a large number of consumers and diverse filtration rules, it exposes three main engineering problems:
 \begin{enumerate}
-\item{Network overhead and multi-hop delays:} Propagation of single product update involves many intermediate layers -- starting with the saving in the database, through serialization, queueing in the message broker up to HTTP connections with individual customers. Under the conditions of sudden spikes in number of updates overhead connected to HTTP protocle and serialization makes end-to-end latency even bigger.
-\item{Tight coupling and rigidity of server-side logic:} Rules defining which changes should trigger different notification are implemented directly in the processing layer code. As a result, every change in the business requirements of existing clients or connecting a new consumer with different filtering needs requires modification of the server-side code, rewriting tests and the implementation and deployment cycle.
-\item{Overfetching/ Unnecessary calls:} When the filtering rules on the server-sde are too general, consumers can get notifications about the changes that are irrelevant in their business logic. Consequently, it can waste network bandwith and computing resources on both sides of the communication chain.
+    \descitem{Network overhead and multi-hop delays:} Propagation of a single product update involves many intermediate layers---starting with saving in the database, through serialization and queueing in the message broker, up to HTTP connections with individual customers. Under conditions of sudden spikes in the number of updates, overhead connected to the HTTP protocol and serialization makes end-to-end latency even larger.
+    \descitem{Tight coupling and rigidity of server-side logic:} Rules defining which changes should trigger different notifications are implemented directly in the processing layer code. As a result, every change in the business requirements of existing clients or connecting a new consumer with different filtering needs requires modification of the server-side code, rewriting tests, and a full implementation and deployment cycle.
+    \descitem{Overfetching and unnecessary calls:} When the filtering rules on the server side are too general, consumers receive notifications about changes that are irrelevant to their business logic. Consequently, this wastes network bandwidth and computing resources on both sides of the communication chain.
 \end{enumerate}
 
-\subsection{Query-based subscription approach and its compromises}\label{sec:intro:statement:qbsapproach}
-An alternative solution explored in this work is to shift the responsibility for defining trigger conditions from the server to clients by using query-based subscriptions. In this architecutre clients do not wait for server-side predefined events, but they register declarative queries defined in a domain query language, precisely declaring predicates on product attributes.
+\subsection{Query-Based Subscription Approach and Its Compromises}\label{sec:intro:statement:qbsapproach}
+An alternative solution explored in this work is to shift the responsibility for defining trigger conditions from the server to clients by using \term{query-based subscriptions}. In this architecture, clients do not wait for server-side predefined events, but instead register declarative queries defined in a domain query language, precisely declaring predicates on product attributes.
 
-Processing layer on the server takes on the role of matching engine -- every product update is evaluated against the set of active subscription queries and notification is sent only to those cleitns, whose predicates are met. From the perspective of software engineering this inversion of control eliminates the need to modify the code when adding new consumers.
+The processing layer on the server takes on the role of a matching engine---every product update is evaluated against the set of active subscription queries, and a notification is sent only to those clients whose predicates are met. From the perspective of software engineering, this inversion of control eliminates the need to modify server-side code when adding new consumers.
 
-However, introduction of the query-based subscription comes with a fundamental performance trade-off. Instead of executing simple, static logic of dispatching the events, server needs to constantly parse queries and evaluate complex conditional expressions for every incoming message againast possibly hundreds or thousands of active subscriptions. It moves the bottleneck from the network layer to the server's CPU and memory.\textcolor{red}{TODO possibly change after SLR finish} The literature and industry practice lack clear, empirical guidelines specifying at what load parameters and number of subscribers the benefit of reducing network overhead and code complexity exceeds the cost of continuous query evaluation.
+However, the introduction of query-based subscriptions comes with a fundamental performance trade-off. Instead of executing simple, static logic for dispatching events, the server needs to constantly parse queries and evaluate complex conditional expressions for every incoming message against possibly hundreds or thousands of active subscriptions. This moves the bottleneck from the network layer to the server's CPU and memory.\textcolor{red}{TODO possibly change after SLR finish} The literature and industry practice lack clear, empirical guidelines specifying at what load parameters and number of subscribers the benefit of reducing network overhead and code complexity exceeds the cost of continuous query evaluation.
 
-\subsection{Research questions}\label{sec:intro:statement:researchquestions}
+\subsection{Research Questions}\label{sec:intro:statement:researchquestions}
 To investigate the described architectural trade-off and formulate decision criteria for e-commerce synchronization systems, the following main research question was formulated:
 
-How does a query-based subscription architecture compare to a webhook-based event-driven architecture for e-commerce data synchronization?
+\begin{quote}
+    \textbf{RQ:} \textit{How does a query-based subscription architecture compare to a webhook-based event-driven architecture for e-commerce data synchronization?}
+\end{quote}
 
-With 3 subquestions addressing three evaluation criteria:
+This main question is decomposed into three subquestions addressing specific evaluation criteria:
 \begin{enumerate}
-    \item How does the end-to-end data propagation latency differ between the two architectures under varying data modification rates?
-    \item What are the differences in CPU and memory utilization between the query-based and REST-based systems when processing equivalent data update workloads?
-    \item How do the two architectures compare in terms of system complexity and development effort when introducing new data consumers or modifying existing data parameters?
+    \descitem{RQ1:} How does the end-to-end data propagation latency differ between the two architectures under varying data modification rates?
+    \descitem{RQ2:} What are the differences in CPU and memory utilization between the query-based and REST-based systems when processing equivalent data update workloads?
+    \descitem{RQ3:} How do the two architectures compare in terms of system complexity and development effort when introducing new data consumers or modifying existing data parameters?
 \end{enumerate}
 
-\section{Approach and scope}\label{sec:intro:approachscope}
-To provide relialbe answers to questions \textcolor{red}{reference?} RQ1-RQ3, this study takes on the methodology of Design Science Research, combining systematic literature review with controlled comparative experiments on two functional software prototypes.
+\section{Approach and Scope}\label{sec:intro:approachscope}
+To provide reliable answers to research questions \textbf{RQ1--RQ3}\textcolor{red}{reference?}, this study adopts the methodology of \term{Design Science Research}, combining a systematic literature review with controlled comparative experiments on two functional software prototypes.
 
-The first area of focus is structured literature review conducted conducted according to Kitchenham and Charters \textcolor{red}{reference}. The review covers five topic arreas correspoding to the key aspects of the problem:
+The first area of focus is a structured literature review conducted according to Kitchenham and Charters\textcolor{red}{reference}. The review covers five topic areas corresponding to the key aspects of the problem:
 \begin{enumerate}
-    \item Query-based subscription architectures and matching engines
-    \item A comparison of webhook, polling and publish-subscribe patterns in API integrations
-    \item Methods of measuring end-to-end latency and resource consumption in systems
-    \item Metrics of software complexity and architectural modifiability
-    \item Desiging domain specific languages and the cost of parsing them
+    \item Query-based subscription architectures and matching engines.
+    \item A comparison of webhook, polling, and publish-subscribe patterns in API integrations.
+    \item Methods of measuring end-to-end latency and resource consumption in distributed systems.
+    \item Metrics of software complexity and architectural modifiability.
+    \item Designing domain-specific languages and the cost of parsing them.
 \end{enumerate}
 The findings from the literature provide the theoretical foundation for designing the subscription system and selecting evaluation metrics.
 
-The second are of focus is the development and experimental evaluation of th two functionally equivalent prototypes implementing the same e-commerce data flow:
+The second area of focus is the development and experimental evaluation of two functionally equivalent prototypes implementing the same e-commerce data flow:
 \begin{enumerate}
-    \item{Baseline System:} This reflects the production architecture in the SuperMerchant S.A. It consists of a data ingestion layer, relational database and application layer. The solution developed in the company uses different technologies, but this study proposes solution with the same logic, but fully developed in GO\textcolor{red}{todo reference} programming language.
-    \item{Query-Based Subscription Remodel:} A redesigned architecture seperating the subscriptiuon logic from the server-side code. This system was also developed in the GO programming language\textcolor{red}{todo needs more after system fully developed}
+    \descitem{Baseline System:} This reflects the production architecture at SuperMerchant S.A. It consists of a data ingestion layer, a relational database, and an application layer. The solution developed in the company uses different technologies, whereas this study proposes a solution with the same logic fully developed in the \packagename{Go}\textcolor{red}{todo reference} programming language.
+    \descitem{Query-Based Subscription Remodel:} A redesigned architecture separating the subscription logic from the server-side code. This system is also developed in the \packagename{Go} programming language.\textcolor{red}{todo needs more after system fully developed}
 \end{enumerate}
 
-The development process is organised in the hybrid model. First sequential phase includes analysis of the production system, literature review, specifying requirements and the DSL design. First phase is followed by a three iterative cycles of designing, implementation and evaluation, allowing for identification of bottlenecks in the early measurements and improvements in the subsequent iterations.
+The development process is organized in a hybrid model. The first sequential phase includes an analysis of the production system, a literature review, specifying requirements, and DSL design. This initial phase is followed by three iterative cycles of design, implementation, and evaluation, allowing for the identification of bottlenecks in early measurements and improvements in subsequent iterations.
 
-To ensure a full reeatability of the experiments and to eliminate any dependencies on confidential SuperMerchant S.A. data and possible instability in network connectivity, both prototypes are run in isolated Docker \textcolor{red}{todo reference} containers. The test load is generated by a deterministic event simulator that reproduces realistic e-commerce update patterns under the controlled number of active consumers. The issues of recovering the event history after the broker crash, OAuth2 authentication on the side of external systems and graphical user interface remain outside of the scope of this study.
+To ensure full repeatability of the experiments and to eliminate any dependencies on confidential SuperMerchant S.A. data or possible instability in network connectivity, both prototypes are run in isolated \packagename{Docker}\textcolor{red}{todo reference} containers. The test load is generated by a deterministic event simulator that reproduces realistic e-commerce update patterns under a controlled number of active consumers. The issues of recovering event history after a broker crash, OAuth2 authentication on the side of external systems, and graphical user interfaces remain outside the scope of this study.
 
 \section{Terminology}\label{sec:intro:terminology}
-To make the terms used throughout the report, key domain and project terms are defined below:
+To clarify the terms used throughout the report, key domain and project concepts are defined below:
 \begin{enumerate}
-    \item{E-commerce Data Synchronization:} Process of constant product attributes synchronization, in particular prices and stocks between central database of the seller and external platforms and internal services.
-    \item{Webhook-Based Architecture:} An event-driven integration pattern, in which the server after detecting the predefined change initalises asynchronous HTTP POST request to the URL registered by the customer.
-    \item{Query-Based Subscription:} Publish-subscribe communication mechanism based on the content, in which the consumer registers filtering queries on the server and notification are generated dynamically only for the data changes that meet query's conditions.
-    \item{End-to-End Propagation Latency:} The time between the moment of receiving the product update signal and the moment of receiving the notification by the subscribing client.
+    \descitem{E-commerce Data Synchronization:} The process of continuously synchronizing product attributes, in particular prices and stock levels, between a central database of the seller and external platforms or internal services.
+    \descitem{Webhook-Based Architecture:} An event-driven integration pattern in which the server, after detecting a predefined change, initiates an asynchronous \commandname{HTTP POST} request to a URL registered by the customer.
+    \descitem{Query-Based Subscription:} A content-based publish-subscribe communication mechanism in which the consumer registers filtering queries on the server, and notifications are generated dynamically only for data changes that meet the query's conditions.
+    \descitem{End-to-End Propagation Latency:} The time elapsed between receiving a product update signal and receiving the corresponding notification by the subscribing client.
 \end{enumerate}
 
-\section{Reading guide}\label{sec:intro:readingguide}
+\section{Reading Guide}\label{sec:intro:readingguide}
 The remainder of this thesis is divided into ten chapters reflecting the research and engineering project lifecycle:
 \begin{itemize}
-\item{Chapter 2 (Process):} Prestents the work schedule, comparison between the initial plan and actual project progress, used iterative methodology based on Design Science Research and the collaboration with SuperMerchant S.A.
-\item{Chapter 3 (Related Work):} Documents the protocol and the results of systematic literature review, synthesizing the current state of knowledge regarding subscription engines, webhook architecture, performance evaluation, software complexity, and DSL parsing.
-\item{Chapter 4 (Requirements):} Specifies the functional and non-functional requirements for the designed system
-\item{Chapter 5 (Analysis):}
-\item{Chapter 6 (Design):}
-\item{Chapter 7 (Implementation):}
-\item{Chapter 8 (Evaluation):}
-\item{Chapter 9 (Discussion):}
-\item{Chapter 10 (Future Work) and Chapter 11 (Conclusion):}
+    \descitem{Chapter~\ref{ch:process} (Process):} Presents the work schedule, a comparison between the initial plan and actual project progress, the iterative methodology based on Design Science Research, and the collaboration with SuperMerchant S.A.
+    \descitem{Chapter~\ref{ch:related_work} (Related Work):} Documents the protocol and results of the systematic literature review, synthesizing the current state of knowledge regarding subscription engines, webhook architectures, performance evaluation, software complexity, and DSL parsing.
+    \descitem{Chapter~\ref{ch:requirements} (Requirements):} Specifies the functional and non-functional requirements for the designed system.
+    \descitem{Chapter~\ref{ch:analysis} (Analysis):}
+    \descitem{Chapter~\ref{ch:design} (Design):}
+    \descitem{Chapter~\ref{ch:implementation} (Implementation):}
+    \descitem{Chapter~\ref{ch:evaluation} (Evaluation):}
+    \descitem{Chapter~\ref{ch:discussion} (Discussion):}
+    \descitem{Chapter~\ref{ch:future_work} (Future Work) and Chapter~\ref{ch:conclusion} (Conclusion):}
 \end{itemize}
