@@ -1,76 +1,65 @@
-% pre: Dark Horse prototype walkthrough is presented in Appendix B.
-% post: Provides the complete visual and step-by-step user flow walkthrough of the Calendar Transfer prototype.
-\chapter{Calendar Transfer Prototype Walkthrough}
-\label{app:calendar_transfer}
+% pre: Related work screenshots are presented in Appendix A.
+% post: Provides the complete six-screen visual walkthrough of the Dark Horse prototype ("Ask itslearning").
+\clearpage
+\chapter{Dark Horse Prototype Walkthrough}\label{app:dark_horse}
 
-This appendix presents the guided export and synchronization workflow of the \term{Calendar Transfer} Critical Functional Prototype introduced in Section~\ref{sec:cfp}.
-Figures~\ref{fig:ct_row1}--\ref{fig:ct_row3} illustrate the six interface states of the interactive HTML/CSS/JavaScript prototype in chronological order.
-
-\begin{figure}[htbp]
-    \centering
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{figures/ct_1_toolbar.png}
-        \caption{Toolbar entry point.}
-        \label{fig:ct_screen1}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{figures/ct_2_select.png}
-        \caption{Target calendar selection.}
-        \label{fig:ct_screen2}
-    \end{subfigure}
-    \caption{Calendar Transfer prototype screens 1--2: toolbar trigger and target calendar application selection.}
-    \label{fig:ct_row1}
-\end{figure}
+This appendix presents the six-screen interaction flow of the \quoted{Ask itslearning} Dark Horse prototype introduced in Section~\ref{sec:dark_horse}.
+The scenario follows a student during the evening before a teaching day in which a morning session has been cancelled.
+Figures~\ref{fig:dh_row1} and~\ref{fig:dh_row2} show the screens in chronological order.
 
 \begin{figure}[htbp]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
+    \begin{subfigure}[b]{0.31\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/ct_3_notion_notice.png}
-        \caption{Prototype scope constraint notice.}
-        \label{fig:ct_screen3}
+        \includegraphics[width=\textwidth]{figures/dh_1_notification.png}
+        \caption{Push notification at 21:30.}\label{fig:dh_screen1}
     \end{subfigure}
     \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
+    \begin{subfigure}[b]{0.31\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/ct_4_sync.png}
-        \caption{Course scope and auto-sync toggle.}
-        \label{fig:ct_screen4}
+        \includegraphics[width=\textwidth]{figures/dh_2_tomorrow.png}
+        \caption{``Your tomorrow'' summary.}\label{fig:dh_screen2}
     \end{subfigure}
-    \caption{Calendar Transfer prototype screens 3--4: inline scope notice for unimplemented providers and export configuration.}
-    \label{fig:ct_row2}
+    \hfill
+    \begin{subfigure}[b]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/dh_3_why.png}
+        \caption{Source verification sheet.}\label{fig:dh_screen3}
+    \end{subfigure}
+    \caption{Dark Horse prototype screens 1--3: proactive evening alert, prioritized daily overview, and change provenance.}\label{fig:dh_row1}
 \end{figure}
 
+
+\begin{itemize}
+    \item \textbf{Push at 21:30 (Figure~\ref{fig:dh_screen1}):} At 21:30, the student gets a notification: ``Yes, go to campus, but later than usual. 1 class changed.'' This is placed right above a Messenger post in the study group: ``Is class even on tomorrow?''. The interviewees mentioned sending this exact message, which this notification is supposed to answer without further inquiry.
+    \item \textbf{``Your tomorrow'' screen (Figure~\ref{fig:dh_screen2}):} Upon opening the notification, the user finds the answer to their question displayed in big letters on top of the screen: ``Yes, from 12:15. Sleep in, no 10:15 class.'' Below the message, there is a list of the next day's activities. Each activity has a corresponding label that states something like ``Cancelled $\cdot$ confirmed by lecturer,'' ``You are expected to attend,'' ``Unchanged,'' or ``Optional $\cdot$ from email.''
+    \item \textbf{Why it changed (Figure~\ref{fig:dh_screen3}):} Using the cancelled EIS exercise as an example, there is a short description of where the information came from for the app. It includes the posting by the lecturer on itslearning, the email from the course administrator, and the original schedule, all with timestamps. This screen comes as a consequence of the main needfinding outcome -- students don't believe the calendar.
+\end{itemize}
+\clearpage
 \begin{figure}[htbp]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
+    \begin{subfigure}[b]{0.31\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/ct_5_oauth.png}
-        \caption{Scoped OAuth permission consent.}
-        \label{fig:ct_screen5}
+        \includegraphics[width=\textwidth]{figures/dh_4_chat.png}
+        \caption{Natural-language Q\&A.}\label{fig:dh_screen4}
     \end{subfigure}
     \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
+    \begin{subfigure}[b]{0.31\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/ct_6_done.png}
-        \caption{Export confirmation dialog.}
-        \label{fig:ct_screen6}
+        \includegraphics[width=\textwidth]{figures/dh_5_calendar.png}
+        \caption{Personal calendar sync.}\label{fig:dh_screen5}
     \end{subfigure}
-    \caption{Calendar Transfer prototype screens 5--6: explicit sub-calendar OAuth authorization and completion summary.}
-    \label{fig:ct_row3}
+    \hfill
+    \begin{subfigure}[b]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/dh_6_woz.png}
+        \caption{Wizard of Oz response.}\label{fig:dh_screen6}
+    \end{subfigure}
+    \caption{Dark Horse prototype screens 4--6: conversational queries, one-tap calendar export, and live Wizard of Oz fallback.}\label{fig:dh_row2}
 \end{figure}
 
-\FloatBarrier
-
-Instead of requiring students to locate and manually paste raw \texttt{.ics} subscription URLs, the interactive prototype guides them through the following stages:
-
-\begin{enumerate}
-    \descitem{Step 1 -- Toolbar entry point (Figure~\ref{fig:ct_screen1}):} Clicking the \quoted{Export calendar} button placed directly inside the main itslearning calendar toolbar alongside \quoted{Add event}.
-    \descitem{Step 2 -- Target calendar selection (Figures~\ref{fig:ct_screen2} and~\ref{fig:ct_screen3}):} Selecting the destination client from supported providers (\term{Google Calendar}, \term{Apple Calendar}, \term{Notion Calendar}, \term{Microsoft Outlook}, or a raw \texttt{.ics} subscription link). Selecting an unimplemented provider displays an inline prototype constraint notice guiding the tester back to Google Calendar.
-    \descitem{Step 3 -- Scope and auto-sync configuration (Figure~\ref{fig:ct_screen4}):} Reviewing the enrolled courses from the current semester alongside an automatic synchronization toggle (\quoted{Keep my calendar up to date}) designed to eliminate stale timetable entries.
-    \descitem{Step 4 -- Scoped OAuth authorization (Figure~\ref{fig:ct_screen5}):} Granting permission through an explicit consent screen clarifying that the integration creates a dedicated \quoted{itslearning} sub-calendar without reading or modifying private user events.
-    \descitem{Step 5 -- Confirmation and verification (Figure~\ref{fig:ct_screen6}):} Viewing a completion dialog summarizing the exported courses, with a direct action button (\quoted{Open Google Calendar}) to inspect the synchronized schedule immediately.
-\end{enumerate}
+\begin{itemize}
+    \item \textbf{Ask questions (Figure~\ref{fig:dh_screen4}):} The learner may also ask questions in the chat box like ``is EIS taking place?'' or ``What is week 47?''. The latter question was asked by an international student during the interview because they could not understand the week numbers in Denmark. All answers are ended with a little line that indicates the source of information.
+    \item \textbf{Add to calendar (Figure~\ref{fig:dh_screen5}):} Still, some students may want to maintain everything on their own calendar, hence the need for the chat to add the plan for tomorrow into Google, Apple, or Outlook calendar. In this case, the student uses Google, and the exercise is deleted from it too. This makes reference to the Dark Horse and Calendar Transfer ideas (Section~\ref{sec:cfp}).
+    \item \textbf{Wizard of Oz reply (Figure~\ref{fig:dh_screen6}):} In the last interface, a question for which the prototype does not have any data is: ``Is there free coffee tomorrow?''. There was no actual assistant that existed. However, the Wizard of Oz technique~\cite{kelley1984woz} was applied where one of the team members reads the question and types the answer manually.
+\end{itemize}

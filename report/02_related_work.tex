@@ -1,63 +1,39 @@
-% pre: Project problem, POV, and scope are defined in Chapter 1.
-% post: Evaluates existing calendar tools against SDU student needs and positions the three proposed concepts.
-\chapter{Related Work}
-\label{ch:related_work}
+\chapter{Related Work}\label{ch:related_work}
 
-This chapter evaluates calendar tools that SDU students already use and examines how well each addresses the core problem of knowing quickly and reliably whether, when, and where to be on campus.
-Screenshots of each existing tool are provided in Appendix~\ref{app:related_work}.
+This chapter provides information about calendar applications currently in use by SDU students, their pros and cons with respect to solving the problem at hand and understanding if there are events happening on campus in a timely and reliable manner. Screenshots of each tool are provided in Appendix~\ref{app:related_work}.
 
-\section{ItsLearning Calendar}
-\label{sec:rw_itslearning}
-% pre: Reader knows the purpose of the related work comparison.
-% post: Identifies strengths and structural deficiencies of the native itslearning calendar.
+\section{Itslearning Calendar}\label{sec:rw_itslearning}
 
-The itslearning calendar is the official source of the SDU timetable.
-Each course is assigned a distinct colour, and the feed can be exported or subscribed to from external calendar applications via an iCal link~\cite{itslearning_cal}.
-\begin{itemize}
-    \descitem{Pros:} Entries are populated automatically from the institutional timetable, and most scheduled sessions include a room identifier.
-    \descitem{Cons:} Overlapping events are rendered side by side without indicating which session is mandatory. For example, in week 49, three \quoted{How to master oral exams} sessions from separate courses overlap at 16:00 (Figure~\ref{fig:rw_itslearning}). Furthermore, university-wide events are attached to arbitrary courses, and no timestamp indicates when an entry was last modified.
-\end{itemize}
+Itslearning calendar is an official place to find the SDU timetable. Every course has its individual colour, and it can be exported or subscribed to from another calendar application using an iCal link~\cite{itslearning_cal}.
 
-\section{Google Calendar}
-\label{sec:rw_google}
-% pre: Native itslearning limitations are established.
-% post: Evaluates Google Calendar integration and explains why subscription setup fails to solve trust issues.
+\textbf{Pros:} automatically populated from the timetable, and the majority of events have the room listed.
 
-Google Calendar is the personal calendar preferred by most interviewees, and the default calendar client on Android devices synchronizes the same Google account data (Figure~\ref{fig:rw_google}).
-The itslearning feed can be added via the \quoted{From URL} option, though this configuration is restricted to desktop web browsers and unavailable in the mobile application~\cite{google_cal}.
-\begin{itemize}
-    \descitem{Pros:} Free, familiar interface offering a clear weekly overview and native mobile push notifications.
-    \descitem{Cons:} The subscribed feed is a passive mirror that inherits all data gaps from itslearning. Moreover, initial setup requires locating and copying a hidden iCal URL, which few interviewees had completed.
-\end{itemize}
+\textbf{Cons:} conflicting events are displayed horizontally, and there is no way of seeing which one is obligatory. During week 49 there are three ``how to master oral exams'' events from different classes that overlap at 16:00 (Figure~\ref{fig:rw_itslearning}). Events that pertain to the whole university are tied to random courses, and there is no indication of when the event information was last edited.
 
-\section{Outlook Calendar}
-\label{sec:rw_outlook}
-% pre: Google Calendar trade-offs are documented.
-% post: Contrasts static file imports with delayed subscriptions in Microsoft Outlook.
+\section{Google Calendar}\label{sec:rw_google}
 
-Microsoft Outlook separates importing a static calendar file, which creates a fixed snapshot that never updates, from subscribing to a feed, which refreshes roughly every three hours but can lag by more than 24 hours~\cite{outlook_cal}.
-\begin{itemize}
-    \descitem{Pros:} Microsoft Teams meetings, commonly used for project supervision at SDU, appear alongside regular schedule entries.
-    \descitem{Cons:} Students who import a static file unknowingly rely on an obsolete timetable. Even live subscriptions can display a cancelled lecture for up to a full day, directly reproducing the trust deficit identified in our interviews.
-\end{itemize}
+The personal calendar most interviewees use is Google Calendar, and this is also the type of data shown in the Android phone calendar (Figure~\ref{fig:rw_google}). It can be added using ``From URL'', but only on a computer browser, and not on the mobile app version~\cite{google_cal}.
 
-\section{Fantastical Calendar}
-\label{sec:rw_fantastical}
-% pre: Standard institutional and personal calendar clients are evaluated.
-% post: Identifies natural-language interaction and calendar sets as inspiration for the Dark Horse prototype.
+\textbf{Pros:} Free, well-known calendar with overview and notifications available on the phone.
 
-Fantastical is a commercial calendar application that allows users to create events using plain-language input, such as \quoted{Lunch with John on Friday at 1pm}.
-Its \term{calendar sets} feature enables toggling groups of calendars on or off with a single click (Figure~\ref{fig:rw_fantastical})~\cite{fantastical}.
-\begin{itemize}
-    \descitem{Pros:} Plain-language parsing and calendar sets substantially reduce visual clutter. This interaction model is the closest existing analogue to our Dark Horse prototype (Section~\ref{sec:dark_horse}).
-    \descitem{Cons:} Advanced features require a paid subscription, and the application still cannot verify whether an institutional event is mandatory or up to date.
-\end{itemize}
+\textbf{Cons:} The feed is copied, so its disadvantages are identical to itslearning. Setting it up involves locating and copying a web address, and this was rarely done by the interviewees.
 
-\section*{Summary}
-\label{sec:rw_summary}
-% pre: Four existing calendar tools have been analyzed.
-% post: Synthesizes the functional gap across existing tools and maps each gap to our three prototypes.
+\section{Outlook Calendar}\label{sec:rw_outlook}
 
-All reviewed tools either act as the primary data source (itslearning) or replicate that source into a secondary client.
-None of them can inform a student whether a scheduled class is still current or mandatory.
-The three prototypes developed in this project directly target that gap: \term{Calendar Transfer} (Section~\ref{sec:cfp}) turns export into a guided, continuously synchronized workflow; the \term{Event Monitor} (Section~\ref{sec:cep}) surfaces upcoming events ahead of the week they occur; and the \term{Dark Horse} prototype (Section~\ref{sec:dark_horse}) adapts Fantastical's plain-language paradigm to answer student schedule questions rather than create new events.
+Microsoft offers two options for adding a calendar feed: importing as a single file, thus offering a static snapshot , and not updating; and subscribing to the feed for a monthly view being updated once per day with a possible delay of about 3 hours~\cite{outlook_cal}.
+
+\textbf{Pros:} Availability of the Microsoft Teams appointments, which some students make with their supervisors, on the very same calendar.
+
+\textbf{Cons:} A user who downloads the file rather than subscribing to it will have an out-of-date schedule without even knowing it. The very same problem of trust arises when a person subscribes to the calendar: a cancelled class may be shown for up to a day.
+
+\section{Fantastical Calendar}\label{sec:rw_fantastical}
+
+Fantastical is a paid calendar application that allows users to create events by using natural language, e.g., ``Lunch with John on Friday at 1pm''. The feature known as ``calendar sets'' allows one to turn on/off several calendars at once with just one click (Figure~\ref{fig:rw_fantastical})~\cite{fantastical}.
+
+\textbf{Pros:} Plain language entry and calendar sets help reduce clutter. This is the product that most resembles the Dark Horse prototype (Section~\ref{sec:dark_horse}).
+
+\textbf{Cons:} The advanced functionality is not free, and the app does not know if the event is mandatory or up-to-date.
+
+\subsection*{Summary}\label{sec:rw_summary}
+
+All these applications share one core problem: if the input data from itslearning is misleading, the problem propagates and consequently they fail to inform the student if an event is relevant or obligatory. The ideas proposed for this project are targeting these weaknesses. The Calendar Transfer (Section~\ref{sec:cfp}) turns the process of exporting information into a synchronized process, the Event Monitor (Section~\ref{sec:cep}) notifies the student about the upcoming event before the week it takes place, and the Dark Horse (Section~\ref{sec:dark_horse}) uses the Fantastical natural language approach to answer rather than create an event.

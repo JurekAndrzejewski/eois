@@ -1,72 +1,12 @@
-% pre: Related work screenshots are presented in Appendix A.
-% post: Provides the complete six-screen visual walkthrough of the Dark Horse prototype ("Ask itslearning").
-\chapter{Dark Horse Prototype Walkthrough}
-\label{app:dark_horse}
-
-This appendix presents the six-screen interaction flow of the \quoted{Ask itslearning} Dark Horse prototype introduced in Section~\ref{sec:dark_horse}.
-The scenario follows a student during the evening before a teaching day in which a morning session has been cancelled.
-Figures~\ref{fig:dh_row1} and~\ref{fig:dh_row2} show the screens in chronological order.
+% pre: Main report chapters and references are complete.
+% post: Provides visual reference screenshots of existing calendar systems analyzed in Chapter 2.
+\clearpage
+\chapter{Event Monitor}\label{app:event_monitor}
 
 \begin{figure}[htbp]
     \centering
-    \begin{subfigure}[b]{0.31\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{figures/dh_1_notification.png}
-        \caption{Push notification at 21:30.}
-        \label{fig:dh_screen1}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.31\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{figures/dh_2_tomorrow.png}
-        \caption{``Your tomorrow'' summary.}
-        \label{fig:dh_screen2}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.31\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{figures/dh_3_why.png}
-        \caption{Source verification sheet.}
-        \label{fig:dh_screen3}
-    \end{subfigure}
-    \caption{Dark Horse prototype screens 1--3: proactive evening alert, prioritized daily overview, and change provenance.}
-    \label{fig:dh_row1}
+    \includegraphics[width=0.72\textwidth]{figures/event_monitor.png}
+    \caption{Folded vs. Unfolded Event Monitor}\label{fig:event_monitor}
 \end{figure}
 
-\begin{itemize}
-    \descitem{Screen 1 -- Notification at 21:30 (Figure~\ref{fig:dh_screen1}):} The student receives a concise push notification: \quoted{Yes, go to campus, but later than usual. 1 class changed.} It appears directly above an unread Messenger message from the study group asking \quoted{is class even on tomorrow??}, directly addressing the group-chat verification behaviour observed in our interviews.
-    \descitem{Screen 2 -- The ``Your tomorrow'' screen (Figure~\ref{fig:dh_screen2}):} Opening the notification reveals a direct headline answer---\quoted{Yes, from 12:15. Sleep in, no 10:15 class.}---followed by a prioritized list of tomorrow's activities. Each entry carries an explicit status badge (\quoted{Cancelled $\cdot$ confirmed by lecturer}, \quoted{You are expected to attend}, \quoted{Unchanged}, or \quoted{Optional $\cdot$ from email}), resolving the ambiguity of overlapping calendar blocks.
-    \descitem{Screen 3 -- Why the class was cancelled (Figure~\ref{fig:dh_screen3}):} Tapping the cancelled EIS exercise opens a provenance drawer explaining how the system verified the change, citing the lecturer's post on itslearning, an email from course administration, and the original timetable entry with timestamps. This screen directly operationalizes our main needfinding insight: students trust schedule updates only when they can verify the underlying source.
-\end{itemize}
-
-\begin{figure}[htbp]
-    \centering
-    \begin{subfigure}[b]{0.31\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{figures/dh_4_chat.png}
-        \caption{Natural-language Q\&A.}
-        \label{fig:dh_screen4}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.31\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{figures/dh_5_calendar.png}
-        \caption{Personal calendar sync.}
-        \label{fig:dh_screen5}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.31\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{figures/dh_6_woz.png}
-        \caption{Wizard of Oz response.}
-        \label{fig:dh_screen6}
-    \end{subfigure}
-    \caption{Dark Horse prototype screens 4--6: conversational queries, one-tap calendar export, and live Wizard of Oz fallback.}
-    \label{fig:dh_row2}
-\end{figure}
-
-\begin{itemize}
-    \descitem{Screen 4 -- Asking questions in the chat (Figure~\ref{fig:dh_screen4}):} Students can query the assistant in natural language, asking questions such as \quoted{Is EIS still happening?} or \quoted{What is week 47?} The latter query reflects feedback from international students who struggled with Danish week numbering, and every response includes a source attribution footer.
-    \descitem{Screen 5 -- Adding tomorrow to a personal calendar (Figure~\ref{fig:dh_screen5}):} For students who prefer maintaining a personal calendar, the assistant can push tomorrow's updated schedule directly to Google, Apple, or Outlook Calendar while automatically removing cancelled sessions, linking the Dark Horse workflow to our Calendar Transfer concept (Section~\ref{sec:cfp}).
-    \descitem{Screen 6 -- Wizard of Oz reply (Figure~\ref{fig:dh_screen6}):} Illustrates an out-of-scope query (\quoted{Is there free coffee tomorrow?}). Rather than building a production natural-language backend, we employed the Wizard of Oz method~\cite{kelley1984woz}, in which a team member manually typed real-time responses behind the scenes so participants experienced a responsive assistant.
-\end{itemize}
+\FloatBarrier

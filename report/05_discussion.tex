@@ -1,78 +1,51 @@
-% pre: Design rationale and empirical prototype evaluations are presented in Chapters 3 and 4.
-% post: Synthesizes lessons across interviews, organizational boundaries, pitch feedback, SUS scores, and study limitations.
-\chapter{Discussion}
-\label{ch:discussion}
+\chapter{Discussion}\label{ch:discussion}
 
-This chapter reflects on the overarching lessons learned throughout the project.
-We examine the structure of our user interviews (Section~\ref{sec:disc_interviews}), evaluate whether the itslearning interface is the sole root cause of schedule inaccuracies (Section~\ref{sec:disc_root_cause}), contrast pitch feedback with prototype test results (Sections~\ref{sec:disc_pitch} and~\ref{sec:disc_prototypes}), and outline methodological limitations (Section~\ref{sec:disc_limitations}).
+Here we will be reflecting on what we have learned so far from the project as a whole. We will be looking at how we began our user research (5.1), then at whether the itslearning calendar itself is the root cause of the problems we found (5.2). We will discuss what the pitch feedback said about our two concepts (5.3) and also talk about the three prototypes shown (5.4). Finally, we close with the limitations of our findings (5.5).
 
-\section{Reflections on the Interview Process}
-\label{sec:disc_interviews}
-% pre: Needfinding interview outcomes were summarized in Chapter 3.
-% post: Critically evaluates interview guide phrasing and proposes contextual inquiry for future studies.
+\section{Reflections on the interview process}\label{sec:disc_interviews}
 
-Across our interviews with SDU students, participants consistently reported the same surface frustrations: missing room assignments, overlapping events without priority indicators, and uncertainty regarding whether lectures would take place.
-While this convergence confirms that the problem is widespread, it also reflects a limitation in our interview guide.
+We ran a couple of interviews with some SDU students and most of their responses were the same. After analyzing all the responses, we realized that most of the students mentioned similar problems: missing classrooms, overlapping events, and the uncertainty of not knowing if a lecture was going to take place or not or which one is more important.
 
-Because our initial questions were broad and focused on pain points, respondents gravitated toward obvious irritations rather than revealing latent needs or detailed weekly planning habits.
-In future iterations, combining interviews with contextual inquiry---asking students to open their live calendars and walk through recent scheduling conflicts---would uncover deeper behavioural workarounds.
+When the same points keep coming up, it raises a concern, and proves there is a real problem there. There could also be a possibility that part of the repeated responses could have been a result of our interview guide, as we used broader questions targeting the students' frustration, which by doing so made them give similar responses. One thing we observed was that most of the students barely mentioned hidden needs or how they actually plan their weeks. The lesson learned from that process is to look deeper into questions and possibly implement other methods to get more information. Asking students to open their calendars, go through them and jot down scheduling problems they notice could show some patterns that interviews do not cover.
 
-\section{Could the SDU Calendar Be the Only Problem?}
-\label{sec:disc_root_cause}
-% pre: Pitch feedback raised the question of instructor reporting habits.
-% post: Separates technical display/export defects from organizational update delays.
+\section{Could SDU Calendar be the problem?}\label{sec:disc_root_cause}
 
-During the pitch session, a student from another institution suggested that outdated schedules occur because lecturers fail to report changes to administrators rather than because of flaws in the calendar software.
-This observation defines an important boundary for our system: no user interface can display a room change or cancellation that has never been entered into the institutional backend.
+We came across one student from another school who unexpectedly mentioned that it is possible not to see updated events on the calendar because the updates are not being reported by the teachers, so we tend to blame the calendar system instead. From the look of things, this is a good point and it actually limits what our project can claim as there is no information on recent changes.
 
-However, several core issues documented in Chapter~\ref{ch:introduction}---such as broken \texttt{.ics} exports, raw HTML tags in external clients, and unlabelled overlapping sessions---are strictly technical defects independent of instructor behaviour.
-Improving how schedule metadata is structured and synchronized reduces friction for both students and instructors, though future research should include lecturers and administrative staff to identify where schedule updates stall organizationally.
+We have some technical problems in our introduction like exports that break when a student is trying to import into other calendar apps, HTML format which shows up as raw code and also events overlapping with each other, making it hard to tell which one comes first. None of these can be explained by teacher behaviour.
 
-\section{What Feedback Reveals About Our Concepts}
-\label{sec:disc_pitch}
-% pre: Pitch feedback and prototype observations are available.
-% post: Explains why the Event Monitor outperformed Calendar Transfer in perceived user value.
+The features we want to implement can fix how information is being displayed and also how information can be moved between systems. This makes updates easy for the teachers.
 
-Our concepts got very different reactions. Both SDU and non-SDU students welcomed the event monitor. People in both groups said it was hard to notice when new events appeared. One participant already used a separate website to keep track. That shows the need is real, and it also shows the workaround our users currently put up with: checking several places. Most participants preferred having this built into the calendar, which supports our aim of a single source of truth.
-	
+For future work, we would like to include teachers and administrators in our interview who were not part of our research, in order to give us a better idea at what level changes get lost.
 
-The export feature got little interest. SDU users said they didn't feel a strong need to use several calendar apps, and many weren't heavy calendar users anyway. This goes against an assumption from our early design work, where exporting was one of the two focus areas chosen through dot voting. A likely reason is that our brainstorming was more interested in calendars than typical users. That is a known risk when designers vote on their own ideas. The feedback suggests the event monitor should be the main concept, and export should be a supporting feature that makes the system easier to understand, not a reason to use it on its own.
+\section{What the feedback says about our concepts}\label{sec:disc_pitch}
 
-\section{Prototypes}
-\label{sec:disc_prototypes}
-% pre: Individual prototype test setups were described in Chapter 4.
-% post: Compares SUS scores and qualitative usability insights across all three prototypes.
+Our concepts got very different reactions. Both SDU and non-SDU students welcomed the Event Monitor. People in both groups said it was hard to notice when new events appeared. One participant already used a separate website to keep track. That shows the need is real, and it also shows the workaround our users currently put up with: checking several places. Most participants preferred having this built into the calendar, which supports our aim of a single source of truth.
 
-All three evaluated prototypes achieved mean SUS scores well above the industry benchmark of $68$~\cite{sauro2011sus}: the Event Monitor (CEP) averaged $81.88$ ($N = 4$), the Dark Horse averaged $78.89$ ($N = 9$), and Calendar Transfer (CFP) averaged $82.81$ ($N = 8$).
-Each prototype was evaluated with a distinct sample of SDU students.
+The export feature got little interest. SDU users said they didn't feel a strong need to use several calendar apps, and many were not heavy calendar users anyway. This goes against an assumption from our early design work, where exporting was one of the two focus areas chosen through dot voting. A likely reason is that during the brainstorming our team was more interested in the calendars than typical users. That is a known risk when designers vote on their own ideas. The feedback suggests the Event Monitor should be the main concept, and export should be a supporting feature that makes the system easier to understand, not a reason to use it on its own.
 
-\subsection{Event Monitor (CEP)}
-\label{sec:disc_cep}
-Usability testing revealed minor visual affordance issues: participants did not perceive the \texttt{+} icon as clickable, found crossed-out holiday labels confusing compared to greyed-out styling, and found the \texttt{-} collapse icon ambiguous.
-These issues are purely visual rather than conceptual and can be resolved straightforwardly.
-Because the sample comprised only $N = 4$ participants, the $81.88$ SUS score is treated strictly as an early directional signal.
+\section{Prototypes}\label{sec:disc_prototypes}
 
-\subsection{Dark Horse}
-\label{sec:disc_dh}
-SUS scores for the Dark Horse prototype spanned a wider range ($52.5$--$97.5$, mean $78.89$, $N = 9$), with most participants rating the concept highly.
-Replacing grid inspection with a proactive evening summary and a \quoted{Confirmed by lecturer} badge directly addressed our primary needfinding insight.
-In particular, displaying the provenance of each schedule change directly answered the pitch critique regarding instructor updates by showing students why an entry could be trusted.
+All the prototypes we tested scored well on the SUS: The Event Monitor (CEP) averaged 81.88 ($N = 4$), the Dark Horse 78.89 ($N = 9$), and Calendar Transfer (CFP) 82.81 ($N = 8$). All of them were above the 68 benchmark score~\cite{sauro2011sus}. All three prototypes were also tested with different small group members.
 
-\subsection{Calendar Transfer (CFP)}
-\label{sec:disc_cfp}
-Calendar Transfer achieved consistently high usability scores ($65.0$--$92.5$, mean $82.81$, $N = 8$), indicating that every participant completed the five-step export flow without difficulty.
-However, alongside our pitch findings, this result illustrates an important distinction between usability and utility: a high SUS score confirms that the export workflow is easy to execute, not that students feel a daily need to migrate their schedule into a third-party application.
+\subsection{Event Monitor (CEP)}\label{sec:disc_cep}
 
-\section{Limitations and Findings}
-\label{sec:disc_limitations}
-% pre: Evaluation results across all three prototypes are synthesized.
-% post: Explicitly enumerates threats to validity and sample size constraints.
+Here we identified several problems in usability. Users discovered the \term{\(+\)} icon was not clickable. Crossed-out holidays caused confusion where a greyed-out style would have been clearer. The close \term{\(-\)} icon was unclear. These problems can be described as visual affordance, not conceptual ones, and can be fixed easily. With only four users, the SUS result was treated as an indication and not evidence.
 
-Several methodological limitations constrain the generalizability of our findings:
+\subsection{Dark Horse}\label{sec:disc_dh}
+
+The scores we got here varied more (52.5--97.5), with most of the users scoring it highly. The idea of not reading the calendar grid, and instead receiving an evening summary with a ``Confirmed by teacher'' tag, was well received by the users. This result addresses our main insight from needfinding. One of our most direct responses to the pitch critique is the status tag addressing the concern about teachers not updating changes, because it shows where the information is coming from.
+
+\subsection{Calendar Transfer (CFP)}\label{sec:disc_cfp}
+
+The export calendar concept worked very well during the testing phase. Its range of 65.0--92.5 means no user found it difficult to use. This result supports the pitch feedback we had: users could complete the flow, but some SDU students said they did not find it very necessary to move their schedule into another calendar app. A good SUS score proves the feature is easy to use, but it does not show if students want it or not.
+
+\section{Limitations and Findings}\label{sec:disc_limitations}
+
 \begin{itemize}
-    \item Participant samples consisted exclusively of students, omitting lecturers and administrative staff who originate schedule updates.
-    \item The Event Monitor sample was small ($N = 4$), preventing direct statistical comparison with Calendar Transfer ($N = 8$) or the Dark Horse SUS cohort ($N = 9$ out of $13$ tested participants).
-    \item Usability sessions were conducted in informal, single-session settings where student peers may have been more charitable than external institutional stakeholders.
-    \item Single-session evaluations cannot measure longitudinal trust---whether students would genuinely stop double-checking group chats over an entire semester.
-    \item The Dark Horse evaluation relied on a scripted Wizard of Oz setup~\cite{kelley1984woz}, validating the interaction concept rather than automated data extraction from real course posts and emails.
+    \item Participants/Users were mostly students, with no lecturers or administrators among them.
+    \item We had just $N = 4$ users for The Event Monitor, so its SUS score should not be compared directly with the Calendar Transfer score ($N = 8$) or the Dark Horse score ($N = 9$).
+    \item Our test group was small and informal; students may have been more positive than real stakeholders.
+    \item Our usability was measured in single sessions and didn't test if students would trust and use our tool over a whole school semester.
+    \item Users tested a scripted Dark Horse prototype, meaning we tested the concept and not the actual working system.
 \end{itemize}

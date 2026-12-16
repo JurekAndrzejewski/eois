@@ -1,0 +1,65 @@
+% pre: Dark Horse prototype walkthrough is presented in Appendix B.
+% post: Provides the complete visual and step-by-step user flow walkthrough of the Calendar Transfer prototype.
+\clearpage
+\chapter{Calendar Transfer Prototype Walkthrough}\label{app:calendar_transfer}
+
+This appendix presents the guided export and synchronization workflow of the \term{Calendar Transfer} Critical Functional Prototype introduced in Section~\ref{sec:cfp}.
+Figures~\ref{fig:ct_row1}--\ref{fig:ct_row3} illustrate the six interface states of the interactive HTML/CSS/JavaScript prototype in chronological order.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/ct_1_toolbar.jpeg}
+        \caption{Toolbar entry point.}\label{fig:ct_screen1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/ct_2_select.jpeg}
+        \caption{Target calendar selection.}\label{fig:ct_screen2}
+    \end{subfigure}
+    \caption{Calendar Transfer prototype screens 1--2: toolbar trigger and target calendar application selection.}\label{fig:ct_row1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/ct_3_notion_notice.jpeg}
+        \caption{Prototype scope constraint notice.}\label{fig:ct_screen3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/ct_4_sync.jpeg}
+        \caption{Course scope and auto-sync toggle.}\label{fig:ct_screen4}
+    \end{subfigure}
+    \caption{Calendar Transfer prototype screens 3--4: inline scope notice for unimplemented providers and export configuration.}\label{fig:ct_row2}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/ct_5_oauth.jpeg}
+        \caption{Scoped OAuth permission consent.}\label{fig:ct_screen5}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/ct_6_done.jpeg}
+        \caption{Export confirmation dialog.}\label{fig:ct_screen6}
+    \end{subfigure}
+    \caption{Calendar Transfer prototype screens 5--6: explicit sub-calendar OAuth authorization and completion summary.}\label{fig:ct_row3}
+\end{figure}
+
+\FloatBarrier
+The prototype workflow is designed to be completed in five steps, as follows:
+\begin{enumerate}
+    \item Clicking the ``Export calendar'' button directly in the itslearning calendar toolbar.
+    \item Selecting the target application from the list of popular calendars (Google Calendar, Apple Calendar, Notion Calendar, Microsoft Outlook or \term{.ics} link -- the path for Google Calendar was active in the prototype).
+    \item A screen confirming the export scope (list of selected courses from the current semester) with an automatic synchronization switch (``Keep my calendar up to date''), which is intended to eliminate the problem of outdated changes.
+    \item OAuth permission screen, clearly communicating that the integration only creates one separate calendar called ``itslearning'' and does not have access to the user's private events.
+    \item Success screen with the ability to directly preview the imported plan in the Google Calendar interface.
+\end{enumerate}

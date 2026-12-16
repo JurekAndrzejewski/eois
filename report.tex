@@ -1,6 +1,6 @@
+% !TEX program = lualatex
 \documentclass[a4paper, 11pt, oneside, article]{memoir}
 
-% --- ZBALANSOWANA GEOMETRIA (wygodny margines 2.2 cm, dużo przestrzeni roboczej) ---
 \setlrmarginsandblock{2.2cm}{2.2cm}{*}
 \setulmarginsandblock{2.2cm}{2.4cm}{*}
 \setheadfoot{14pt}{24pt}
@@ -10,6 +10,7 @@
 \usepackage[colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
 \usepackage{enumitem}
 \usepackage{placeins}
+\usepackage{diagbox}
 \setlist{topsep=4pt, itemsep=2pt, leftmargin=1.6em}
 
 \input{shared.tex}
@@ -40,7 +41,6 @@
 
 \begin{document}
 
-% Nagłówek projektu na 1. stronie (bez spisu treści)
 \maketitlepage
 
 % Main matter
@@ -62,5 +62,6 @@
 \input{report/appendix_a.tex}
 \input{report/appendix_b.tex}
 \input{report/appendix_c.tex}
+\input{report/appendix_d.tex}
 
 \end{document}

@@ -1,22 +1,13 @@
-% pre: Empirical results, design trade-offs, and limitations are discussed in Chapter 5.
-% post: Closes the logical loop from Chapter 1 with concrete architectural recommendations and future work.
-\chapter{Conclusion}
-\label{ch:conclusion}
+\chapter{Conclusion}\label{ch:conclusion}
 
-This project investigated why SDU students do not rely on the itslearning calendar and explored how the scheduling experience could be redesigned so students can verify schedule changes and identify mandatory activities at a glance.
-Needfinding with $14$ students revealed that the core barrier is not access to timetable data, but trust in its accuracy.
-Missing rooms, overlapping sessions, unclear mandatory status, Danish week numbers, and broken exports force students to cross-check schedules across group chats, emails, and personal calendars.
+This project set out to understand why SDU students do not rely on the itslearning calendar. It asked how the scheduling experience could be redesigned so that students can check schedule changes and see which classes are mandatory and what activities are set by the school at a glance. Needfinding with fourteen students showed that the main problem is not getting access to the schedule but trusting it. Missing rooms, overlapping events, unclear mandatory status, Danish week numbers and broken exports lead students to confirm their schedule in group chats, emails and their own calendars.
 
-Structured ideation using the 6-3-5 method and dot voting produced two primary concepts: \term{Calendar Transfer}, a guided export workflow that keeps personal calendars synchronized, and the \term{Event Monitor}, a collapsible panel surfacing upcoming events ahead of the active week.
-Alongside these, the Dark Horse prototype \quoted{Ask itslearning} tested whether students could bypass manual calendar reading altogether through proactive evening summaries and natural-language queries.
+Ideation with the 6-3-5 method and dot voting led to two main concepts. Calendar Transfer is a guided export that keeps a personal calendar in sync. The Event Monitor is a foldable panel that shows new and upcoming events before the week they take place. Alongside these, the Dark Horse ``Ask itslearning'' tested whether students could skip reading the calendar and simply get an answer to whether they need to be on campus tomorrow.
 
-All three prototypes exceeded the SUS usability benchmark of $68$~\cite{sauro2011sus}: Calendar Transfer scored $82.81$ ($N = 8$), the Event Monitor $81.88$ ($N = 4$), and the Dark Horse $78.89$ ($N = 9$).
-Qualitative feedback, however, proved more decisive than raw usability scores.
-Participants found Calendar Transfer effortless to configure once, yet expressed limited ongoing demand for third-party calendar migration, whereas the Event Monitor received strong endorsement during the pitch.
-Within the Dark Horse prototype, the most valued feature was the provenance drawer explaining why a session had changed---demonstrating that students value verifiable evidence of accuracy over novel calendar layouts.
+All three prototypes scored above the SUS benchmark of 68~\cite{sauro2011sus}: Calendar Transfer 82.81 (N = 8), the Event Monitor 81.88 (N = 4), and the Dark Horse 78.89 (N = 9). The feedback, however, says more than the scores. Participants found Calendar Transfer easy to use but saw it as something they would set up once and forget, and the pitch audience showed little interest in exporting. The Event Monitor got the clearest support at the pitch. In the Dark Horse, the screen that mattered most was the one explaining why a class had changed. What students valued was not a new way of viewing the schedule but a reason to believe it.
 
-We therefore recommend advancing the \term{Event Monitor} as the core feature while integrating two key mechanisms from the Dark Horse prototype: explicit status badges (\term{mandatory}, \term{cancelled}, or \term{unchanged}) and concise source provenance notes indicating where each update originated.
-\term{Calendar Transfer} should be retained as a secondary feature for students who prefer external calendar clients.
+We therefore recommend making the Event Monitor the main concept and adding two ideas from the Dark Horse to it. The first is labels showing whether an activity is mandatory, cancelled or unchanged. The second is a short note on where each change came from. Calendar Transfer should stay as a supporting feature for students who prefer their own calendar app.
 
-Future work should involve lecturers and university administrators to trace where schedule updates are delayed before reaching itslearning, followed by a longitudinal semester-long deployment of the combined prototype to verify whether students stop cross-checking external channels.
-Ultimately, students will rely on the itslearning calendar as a single source of truth only when the interface transparently shows why its information can be trusted.
+These results have clear limits. The test groups were small and made up of students only. The Wizard of Oz setup made the Dark Horse seem smarter than a real system would be. And no interface can show a change that nobody entered. Future work should include instructors and administrators to find out where schedule changes get lost. It should also test a combined prototype with more students over a longer period, to see whether they actually stop double-checking in other channels.
+
+The main lesson from this project is that students will rely on the itslearning calendar only when it shows them why its information can be trusted.

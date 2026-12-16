@@ -1,56 +1,33 @@
-% pre: Reader knows the project title, course context, and group members.
-% post: Establishes the scheduling trust problem at SDU, the Point of View, and the report scope.
-\chapter{Introduction}
-\label{ch:introduction}
+\chapter{Introduction}\label{ch:introduction}
 
-At the University of Southern Denmark (SDU), \term{itslearning} is the platform students and instructors use to find out when and where teaching happens.
-Its calendar is meant to be the single place where a student can see their week at a glance.
+At the University of Southern Denmark (SDU), itslearning is the platform used by students, instructors, and teachers to manage daily school life. Its calendar is meant to be the one place where everyone can see their week with ease.
 
-In practice, the itslearning calendar introduces significant cognitive overhead, logistical friction, and planning uncertainty.
-Course schedules are frequently fragmented across multiple external portals, including native institutional portals, Google Calendar, course overview pages, and local mobile calendar clients.
-Because data from itslearning does not adhere cleanly to universal calendar format standards, exported information often imports with broken or hardcoded HTML formatting.
+In practice, the itslearning calendar introduces significant overhead, logistical friction, and uncertainty. Course schedules are frequently used across multiple external portals, including native institutional portals, course overview pages, and local mobile calendar clients such as Google Calendar, Fantastical Calendar, or Samsung Calendar. Although the current solution supports iCal, data from itslearning often exports information that is broken or has hardcoded HTML formatting.
 
-Solving this problem is critical to academic productivity.
-Transforming itslearning into a synchronized, transparent, and structured scheduling ecosystem eliminates administrative drag, prevents missed mandatory coursework, and establishes a single source of truth for university schedules.
+Solving this problem is critical to productivity among students and teachers. Transforming itslearning into a synchronized, transparent, and structured system eliminates administrative drag, prevents missed coursework, and establishes a single source of truth for university schedules.
 
-\section{What We Observed}
-\label{sec:observed}
-% pre: Reader understands the general role and friction of the itslearning calendar at SDU.
-% post: Summarizes empirical observations from student needfinding interviews, identifying trust as the core deficit.
+\section{What we observed}\label{sec:observed}
 
-Needfinding interviews were conducted with SDU students across different study programmes and semesters.
-The interviews revealed four recurring scheduling issues:
+We held needfinding interviews with SDU students across different study programmes and semesters, which showed that the same problems came up again and again.
 \begin{itemize}
-    \descitem{Missing information:} Events frequently lack a room number or building location.
-    \descitem{Overlapping events:} Sessions are double-booked without any indication of priority or mandatory status.
-    \descitem{Uncertain status:} Students cannot tell whether a lecture has been cancelled, rescheduled, or is still taking place.
-    \descitem{Broken exports:} Importing the schedule into Google Calendar or a mobile calendar client exposes raw HTML tags and drops metadata fields.
+    \item Missing information: events often have no room or location.
+    \item Overlapping events: sessions/hours in the day are double-booked with no sign of which one matters more or which is mandatory.
+    \item Uncertain status: students cannot tell whether a lecture has been cancelled, moved, or whether it is still happening.
+    \item Broken exports: when the calendar is imported into Google Calendar or a phone calendar, it shows raw HTML and loses fields.
 \end{itemize}
+Because of this, students check course pages, emails and group chats to confirm what the calendar should already tell them. Our main insight was that the problem is less about missing information and more about missing trust. Even when the calendar is right, students cannot tell whether it is current, so they check somewhere else anyway.
 
-Consequently, students cross-check course pages, emails, and group chats to confirm information that the calendar should already provide.
-Our primary insight is that the core problem is less about missing information and more about missing trust.
-Even when the calendar entry is accurate, students cannot verify whether it is current, so they verify it through external channels anyway.
+\section{Point of View}\label{sec:pov}
 
-\section{Point of View}
-\label{sec:pov}
-% pre: Empirical needfinding observations and the core trust insight are established.
-% post: Defines the actionable Point of View statement and the overarching How Might We guiding question.
-
-Based on these findings, we defined our Point of View (POV) as follows:
+Based on these findings, we defined our point of view as:
 \begin{quote}
-\quoted{An SDU student needs a quick and reliable way to know whether, when, and where they have to be on campus, because the itslearning calendar is often incomplete, overlapping, or out of date, which forces them to double-check across several other channels.}
+``An SDU student needs a quick and reliable way to know whether, when and where they have to be on campus, because the itslearning calendar is often incomplete, overlapping or out of date, which forces them to double-check across several other channels.''
+\end{quote}
+This led to our guiding question:
+\begin{quote}
+    \textit{How might we redesign the itslearning scheduling experience so SDU students can verify schedule changes and identify mandatory activities at a glance?}
 \end{quote}
 
-This POV led to our guiding question: \term{How might we redesign the itslearning scheduling experience so SDU students can verify schedule changes and identify mandatory activities at a glance?}
+\section{Scope}\label{sec:scope}
 
-\section{Scope}
-\label{sec:scope}
-% pre: The POV and guiding research question are formulated.
-% post: Defines project boundaries and provides a reading guide for Chapters 2 through 6.
-
-This project focuses on how schedule information is presented to students and how it synchronizes with external calendar applications.
-It does not cover the administrative workflow by which instructors report schedule changes, which we revisit in Chapter~\ref{ch:discussion}.
-Chapter~\ref{ch:related_work} examines existing calendar solutions used by SDU students.
-Chapter~\ref{ch:design} details our ideation process and pitch feedback.
-Chapter~\ref{ch:implementation} presents our three prototypes and testing protocols.
-Chapter~\ref{ch:discussion} reflects on our methodology, evaluation results, and limitations, and Chapter~\ref{ch:conclusion} concludes the report.
+This project focuses on how schedule information is displayed and how it moves into other calendar apps. It does not cover the process by which instructors report changes, which we come back to in Chapter~\ref{ch:discussion}. Chapter~\ref{ch:related_work} looks at existing calendar solutions. Chapter~\ref{ch:design} describes the ideation stage and the feedback from the pitch. Chapter~\ref{ch:implementation} presents the prototypes created and how they were tested. Chapter~\ref{ch:discussion} reflects on the adopted process and its limitations, and Chapter~\ref{ch:conclusion} concludes.

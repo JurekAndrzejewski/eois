@@ -1,67 +1,60 @@
-% pre: Concept selection and pitch feedback are established in Chapter 3.
-% post: Details the design, implementation, and empirical testing setup for all three prototypes.
-\chapter{Implementation}
-\label{ch:implementation}
+\chapter{Implementation}\label{ch:implementation}
 
-\section{Critical Experience Prototype: Event Monitor}
-\label{sec:cep}
-% pre: Pitch feedback confirmed strong demand for an integrated upcoming-event tracker.
-% post: Describes the Event Monitor widget design and presents SUS evaluation results (N = 4).
+\section{Critical Experience Prototype}\label{sec:cep}
 
-One of the identified issues with the current itslearning calendar is the lack of event tracking. On the current calendar the events are placed in the calendar slots, but easily go unnoticed by a lot of students till the week that they are held in. This makes it harder for students to plan for upcoming events, and in some cases can potentially force students to miss them as they might already have made other plans.
+One of the identified issues with the current itslearning calendar is the lack of event tracking. On the current calendar the events are placed in the calendar slots, but easily go unnoticed by a lot of students until the week that they take place. This makes it harder for students to plan for upcoming events, and in some cases can potentially force students to miss them as they might already have made other plans.
 
-A proposed way to fix this issue, the idea of an event monitor came into the picture. This small addition to the calendar would let users of the calendar keep better track of when new events were added to the calendar, as well as let them see the date of the upcoming events. In the proposed first version the user can even jump to the week that the chosen event is placed to better get an idea of the week the event is held.
+To address this issue, we proposed the idea of an Event Monitor. This small addition to the calendar would let users of the calendar keep better track of when new events were added to the calendar, as well as let them see the date of the upcoming events. In the proposed first version the user can even jump to the week that the chosen event is placed to better get an idea of the week the event is held.
 
-The \term{Event Monitor} is but a small function added on top of the itslearning calendar in the top right corner to not take up too much space, and potentially covering the calendar days. It is foldable to further make it as convenient as possible, letting the user open it when needed instead of being a constant reminder.
+The Event Monitor is a small function added on top of the itslearning calendar in the top right corner to not take up too much space, and avoid covering the calendar days. It is foldable to further make it as convenient as possible, letting the user open it when needed instead of being a constant reminder.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.56\textwidth]{figures/event_monitor.png}
-    \caption{Folded (left) versus unfolded (right) states of the Event Monitor widget.}
-    \label{fig:event_monitor}
-\end{figure}
-
-\subsection{Evaluation Protocol and Results}
-\label{sec:cep_test}
-We ran the Event Monitor test on $N = 4$ SDU students and each participant completed the System Usability Scale (SUS) questionnaire~\cite{brooke1996sus}. We recorded four scores which were $50.0$, $87.5$, $95.0$, and $95.0$, giving a mean of $81.88$ which is above the benchmark of $68$~\cite{sauro2011sus}. Having only four participants, we treated the score as an indication and not as evidence.
-
-We had some feedback from two of our participants regarding the interface. The ``+'' icon looked like it was not clickable, crossed-out holidays (New Year's and Easter) were a little confusing, and the ``–'' icon was unclear for closing the monitor. These problems are discussed in Section~\ref{sec:disc_cep}.
-\FloatBarrier
-\section{Dark Horse: ``Ask itslearning''}
-\label{sec:dark_horse}
-% pre: Incremental improvements to the existing calendar grid are presented in Section 4.1.
-% post: Summarizes the Dark Horse concept, points to the detailed walkthrough in Appendix B, and outlines its evaluation protocol (N = 13 tested, N = 9 SUS).
-
-While the Critical Experience and Functional Prototypes extend the existing calendar grid, the Dark Horse prototype explored a radical alternative.
-Within the course methodology, a Dark Horse is a high-risk prototype that poses a \quoted{What if\dots?} question early in the design process when failure is acceptable~\cite{eis_darkhorse}.
-
-The guiding premise emerged directly from our interviews: students do not inherently want to read a calendar grid; they want an immediate answer to a single question---\term{Do I need to go to campus tomorrow, and when?}
-Accordingly, the Dark Horse asked: \term{What if itslearning simply answered that question proactively?}
-The resulting clickable mobile mock-up, titled \quoted{Ask itslearning}, combines a proactive evening push notification, a prioritized daily overview with source provenance badges, and a natural-language Q\&A assistant.
-The complete six-screen interaction flow and screen-by-screen walkthrough are provided in Appendix~\ref{app:dark_horse}.
-
-\subsection{Evaluation Protocol}
-\label{sec:dh_test}
-The prototype was tested with $13$ SDU students using the Wizard of Oz method~\cite{kelley1984woz}. During each session, one team member acted as the “wizard” and answered questions in the chat, while another took notes. Afterwards, $N = 9$ participantscompleted the SUS questionnaire~\cite{brooke1996sus}. The results are discussed in Section~\ref{sec:disc_dh}.
-
-
-
-\section{Critical Functional Prototype: Calendar Transfer}
-\label{sec:cfp}
-% pre: Experience-focused prototypes (Event Monitor and Dark Horse) are documented.
-% post: Summarizes the functional HTML/CSS/JS Calendar Transfer prototype, points to the step-by-step walkthrough in Appendix C, and defines the six task hypotheses tested on N = 8 students.
-
-The Critical Functional Prototype (CFP) was \term{Calendar Transfer}, an interactive low-fidelity web prototype designed to evaluate a frictionless workflow for exporting and synchronizing the itslearning timetable with external calendar clients such as Google Calendar or Notion Calendar.
-Implemented as an interactive HTML, CSS, and JavaScript application replicating the itslearning calendar interface, the prototype replaces manual \texttt{.ics} link copying with a guided five-step modal workflow featuring provider selection, automatic synchronization toggles, and scoped OAuth permissions.
-The complete step-by-step user flow and interface walkthrough are provided in Appendix~\ref{app:calendar_transfer}.
-
-Moderated usability tests were conducted with $N = 8$ SDU students, followed by the SUS questionnaire~\cite{brooke1996sus}.
-Prior to testing, six task-specific usability hypotheses were formulated:
+\subsection*{How it was tested}
+During the moderated think-aloud sessions, participants were asked to complete four tasks without prior explanation of the interface:
 \begin{enumerate}
-    \descitem{Discovering export:} Participants will locate the \quoted{Export calendar} button within approximately 10 seconds due to its placement beside \quoted{Add event}.
-    \descitem{Selecting target client:} Because Google Calendar is pre-selected by default, some participants may overlook alternative calendar options.
-    \descitem{Noticing auto-sync:} Some participants may miss the \quoted{Keep my calendar up to date} toggle positioned in the middle of the confirmation modal.
-    \descitem{Permission comprehension:} Most participants will click \quoted{Allow} without carefully reading the OAuth permission scope.
-    \descitem{Confirming export success:} Participants will verify completion by clicking \quoted{Open Google Calendar} rather than stopping at the confirmation dialog.
-    \descitem{Safe cancellation:} Participants will easily locate the \quoted{Cancel} action at any step without fearing partial or corrupted data synchronization.
+    \item \textbf{Check upcoming events:} ``Check what events are coming up.'' (Observing whether the ``+'' icon and the ``Events upcoming: 3'' badge are perceived as clickable.)
+    \item \textbf{Jump to a specific event week:} ``Go to the week with Christmas.'' (Observing whether clicking on Christmas is intuitive and whether jumping to the target week is clear.)
+    \item \textbf{Interact with disabled holidays:} ``Try to navigate to New Year's or Easter.'' (Observing how users interpret the crossed-out buttons representing non-teaching holidays.)
+    \item \textbf{Return to the current view:} ``How would you return to the current week?''
 \end{enumerate}
+
+We recorded four SUS scores which were 50.0, 87.5, 95.0 and 95.0, giving a mean of 81.88 which is above the benchmark of 68~\cite{sauro2011sus}. Having only four participants, we treated the score as an indication and not as evidence.
+
+We had some feedback from two of our participants regarding the interface. The \term{\(+\)} icon looked like it was not clickable, crossed-out holidays (New Year's and Easter) were a little confusing, and the \term{\(-\)} icon was unclear for closing the monitor. These problems are discussed in Section~\ref{sec:disc_cep}.
+
+\section{Dark Horse: ``Ask itslearning''}\label{sec:dark_horse}
+
+The Critical Experience and Critical Functional Prototypes start off from the calendar that is currently available. The Dark Horse prototype was supposed to be even more radical. In the course, Dark Horse is defined as a very risky prototype that poses a ``What if\dots?'' question early in the project development cycle, when it is acceptable if the idea fails~\cite{eis_darkhorse}.
+
+The ``what if'' question came directly from the interviews. The students did not feel the urge to read the calendar. They were only interested in one question: Do I have to go to classes tomorrow, and at what time? Therefore, the Dark Horse asked: What if itslearning just answered this question?
+
+The outcome of this experiment is a clickable mockup of a mobile phone named ``Ask itslearning''. The screens follow the student during an evening before a day when one lesson has been cancelled. The six screens are shown in chronological order in Appendix~\ref{app:dark_horse} (Figures \ref{fig:dh_row1} and \ref{fig:dh_row2}).
+
+\subsection*{How it was tested}
+Participants were asked to complete five scenario-based usability tasks:
+\begin{enumerate}
+    \item \textbf{Check tomorrow's schedule:} Imagine it is 21:30 and you are preparing for bed. Find out whether you need to go to campus tomorrow. \textit{(Observe: Can the student understand the notification and find the schedule?)}
+    \item \textbf{Confirm whether EIS is happening:} Find out whether the EIS class is still taking place tomorrow. \textit{(Observe: Can the student understand that the exercise is cancelled and replaced by company project talks?)}
+    \item \textbf{Understand a deadline:} Your group tells you that the deadline is in week 47. Find out when that is. \textit{(Observe: Can the student use the chatbot to understand the week number?)}
+    \item \textbf{Add tomorrow's schedule:} Try to put tomorrow's activities into your personal calendar. \textit{(Observe: Does the student understand the calendar options and confirmation?)}
+    \item \textbf{Ask another question:} Ask the prototype anything else you would want to know about your university schedule. \textit{(Observe: How does the student interact with the chatbot? What happens when it doesn't recognise a question?)}
+\end{enumerate}
+The prototype was tested on $N = 9$ SDU students. One of the team members played the role of the ``wizard'', answering the questions in the chat, while the other team member was taking notes. After that, all of them filled out the System Usability Scale (SUS) questionnaire~\cite{brooke1996sus}. The average SUS score was 78.89.
+
+\section{Critical Functional Prototype}\label{sec:cfp}
+
+The Critical Functional Prototype (CFP) is \term{Calendar Transfer}, an interactive low-fidelity web prototype designed to evaluate a frictionless workflow for exporting and synchronizing the itslearning timetable with external calendar clients such as Google Calendar or Notion Calendar.
+
+The prototype was implemented as an \term{HTML} file with \term{CSS} and \term{JS} elements mapping the layout of the calendar view in itslearning with additional windows and popups to transfer the calendar to the application of choice. Instead of manually copying iCal links or rewriting classes, the user goes through a five-step workflow illustrated across six interface states in Appendix~\ref{app:calendar_transfer}.
+
+\subsection*{How it was tested}
+Moderated usability tests were conducted on a sample of $N = 8$ SDU students. The study was conducted using think-aloud protocol, during which participants completed six tasks that replicated the aforementioned flow:
+\begin{enumerate}
+    \item \textbf{Finding the export function:} We assumed that the subjects would find the Export calendar button within approximately 10 seconds due to its location next to Add event.
+    \item \textbf{Selecting a calendar application:} We assumed that because Google Calendar is selected by default, some users may not notice the possibility of selecting another application.
+    \item \textbf{Verifying automatic update:} We assumed that some respondents would miss the ``Keep my calendar up to date'' switch located in the middle of the modal window.
+    \item \textbf{Understanding access permissions:} We assumed that most users would click Allow without carefully reading the scope of permissions.
+    \item \textbf{Verifying the correctness of the export:} We assumed that the main way to confirm success would be to click the Open Google Calendar button, and not stop at the Done message.
+    \item \textbf{Resignation during the process:} We assumed that the \term{Cancel button} will be easy to find at every stage and will not cause anyone to worry about partially saving your data.
+\end{enumerate}
+
+After completing the tasks, each participant completed the SUS questionnaire~\cite{brooke1996sus}. The average SUS score was 82.81 (65.0--92.5), which clearly exceeds the market benchmark of 68~\cite{sauro2011sus}. All participants completed the export process without critical errors, treating the feature as a one-time configuration.
