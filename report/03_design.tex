@@ -1,0 +1,36 @@
+% pre: Functional gaps in existing tools are mapped in Chapter 2.
+% post: Documents the needfinding synthesis, 6-3-5 ideation, concept selection, and pitch feedback.
+\chapter{Design}
+\label{ch:design}
+
+Using insights gathered from user interviews, a structured brainstorming session was conducted using the 6-3-5 method, followed by dot voting to select concepts for prototyping.
+Two primary focus areas emerged: simplifying calendar export to external clients and introducing an event monitor to support forward planning.
+Subsequently, a pitch was delivered to validate the chosen concepts and gather early stakeholder feedback before building interactive prototypes.
+
+\section{Needfinding and Ideation}
+\label{sec:needfinding_ideation}
+% pre: Reader knows the high-level design workflow (6-3-5 and dot voting).
+% post: Presents the three empirical patterns from 14 survey/interview responses and justifies concept pruning.
+
+To understand how students at SDU manage their classes schedule and what problems they face on a daily basis, the needfinding interviews were conducted. Fourteen responses were collected in the research survey. Using found data empathy maps were created for surveyed students, which allowed us to capture not only their behavior, but also their emotions, workarounds and hidden needs.
+Analysis of the research revealed three recurring patterns:
+
+\begin{itemize}
+    \descitem{Plan fragmentation and lack of trust:} Students do not treat the itslearning calendar as the only source of truth. They manually transcribe classes to Apple Calendar, Google Calendar or Notion, set their own reminders, take screenshots of the schedule, and before classes, they verify in Messenger or WhatsApp groups whether the lecture will actually take place.
+    \descitem{Information noise and display errors:} Various activities overlap in the calendar (e.g. regular classes conflict with university-wide events such as Årsfest or Student Collaboration Day / PP day, which are automatically linked to random courses). Additionally, HTML formatting errors appear when attempting to export, there is no clear indication of which classes are compulsory, and international students have difficulty navigating by Danish week numbers (e.g. Week 39/40).
+    \descitem{Core need:} The biggest challenge for students is not access to the plan itself, but the certainty that the information visible in the calendar is up to date ("knowing whether the information I see in the calendar is still up to date").
+
+The collected observations served as a starting point for an idea generation session using the 6-3-5 method, followed by the selection of solutions by dot voting. As a result of this process, we rejected ideas requiring a complete reconstruction of the university system by the SDU administration and chose two main directions for further prototyping: simplified export and synchronization of the plan with external calendars (\term{Calendar Transfer}) and a module for monitoring upcoming events (\term{Event Monitor}).
+
+\section{Pitch Feedback}
+\label{sec:pitch_feedback}
+% pre: Selected concepts from ideation are defined.
+% post: Summarizes stakeholder reactions from the pitch, highlighting instructor update responsibility and low demand for standalone export.
+
+The pitch was presented to a group consisting of University level students. Some of these that were pitched to were previous students of SDU that had utilized the Itslearning calendar themselves, as well as a few students from a different type of school that also utilizes their own calendar system. 
+
+For the products/prototypes that were pitched, there were some remarks behind one of the reasoning behind the project, namely the part about the calendar not being updated when a change was made. One of the outside SDU students argued the potential fault of the unupdated calendar lies with the teachers themselves. To roughly quote the student: “Does the teacher actually send in the changes to the administration behind the calendar?” As they themselves had experienced no issues with their calendar system in this regard, and had remarked that their teacher would always send in an update to the people managing the calendar system to be updated for the new changes. 
+
+As for the \term{Event Monitor} system, there was interest in the function of having a system for keeping tabs on upcoming events. As both the outside students as well as the SDU calendar users had mentioned themselves that they had a hard time keeping track of when a new event would arrive. The student who had made the previous remarks regarding the potential laziness of the teachers, pointed out that they had a separate website for keeping track of those and that they utilized that to keep track. This is also a valid approach, however from the gathered consensus of the other potential investors there was an agreement that it would be easier with an integrated system directly in the calendar. This would make it easier to notice new upcoming events and would make it easier to utilize rather than needing to check in multiple different places.
+
+The function to make exporting the itslearning calendar to other calendar apps easily did not receive as much attention. From the SDU calendar users perspective, they had not really considered exporting it to a different calendar as they did not have a strong desire to use multiple apps, and were not big users of calendar apps. The option however did seem appealing to make it a more easily understood system. 

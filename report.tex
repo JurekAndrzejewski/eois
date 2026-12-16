@@ -1,10 +1,21 @@
-% !TEX program = lualatex
-\documentclass[a4paper, oneside]{memoir}
+\documentclass[a4paper, 11pt, oneside, article]{memoir}
+
+% --- ZBALANSOWANA GEOMETRIA (wygodny margines 2.2 cm, dużo przestrzeni roboczej) ---
+\setlrmarginsandblock{2.2cm}{2.2cm}{*}
+\setulmarginsandblock{2.2cm}{2.4cm}{*}
+\setheadfoot{14pt}{24pt}
+\setheaderspaces{*}{8pt}{*}
+\checkandfixthelayout
 
 \usepackage[colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\usepackage{placeins}
+\setlist{topsep=4pt, itemsep=2pt, leftmargin=1.6em}
+
 \input{shared.tex}
 \sloppy
-% biblatex setup
+
+% biblatex dopasowany do lualatex + biber 2.22
 \usepackage[
   backend=biber,
   style=ieee,
@@ -12,49 +23,44 @@
 ]{biblatex}
 \addbibresource{references.bib}
 
-% styling (oryginalne ustawienia Aslaka)
+% Czytelna, lekka typografia dla klasy memoir (article mode)
 \setsecnumdepth{subsubsection}
-\setlength{\parskip}{2mm}
+\setlength{\parskip}{1.8mm}
 \setlength{\parindent}{0mm}
+
+\renewcommand{\chaptitlefont}{\normalfont\Large\bfseries}
+\setlength{\beforechapskip}{14pt}
+\setlength{\afterchapskip}{6pt}
+\setsecheadstyle{\normalfont\large\bfseries}
+\setbeforesecskip{-10pt}
+\setaftersecskip{4pt}
+\setsubsecheadstyle{\normalfont\normalsize\bfseries}
+\setbeforesubsecskip{-8pt}
+\setaftersubsecskip{3pt}
 
 \begin{document}
 
-% Front matter
-\frontmatter
+% Nagłówek projektu na 1. stronie (bez spisu treści)
 \maketitlepage
 
-\input{report/00_abstract.tex}
-\newpage
-
-\setcounter{tocdepth}{2}
-\tableofcontents*
-\newpage
-
-\listoffigures*
-\newpage
-
-\listoftables*
-\newpage
-
 % Main matter
-\mainmatter
 \input{report/01_introduction.tex}
-\input{report/02_process.tex}
-\input{report/03_related_work.tex}
-\input{report/04_requirements.tex}
-\input{report/05_analysis.tex}
-\input{report/06_design.tex}
-\input{report/07_implementation.tex}
-\input{report/08_evaluation.tex}
-\input{report/09_discussion.tex}
-\input{report/10_future_work.tex}
-\input{report/11_conclusion.tex}
+\input{report/02_related_work.tex}
+\input{report/03_design.tex}
+\input{report/04_implementation.tex}
+\input{report/05_discussion.tex}
+\input{report/06_conclusion.tex}
+\input{report/07_contribution.tex}
+\input{report/08_ai_usage.tex}
 
-% Back matter
+% References
+\printbibliography[heading=bibnumbered, title={References}]
+
+% Appendix (na osobnej stronie)
+\clearpage
 \appendix
-\input{report/appendix_slr.tex}
-
-\backmatter
-\printbibliography
+\input{report/appendix_a.tex}
+\input{report/appendix_b.tex}
+\input{report/appendix_c.tex}
 
 \end{document}

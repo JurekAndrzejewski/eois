@@ -1,45 +1,40 @@
-% Dane dokumentu
-\newcommand{\thesistitle}{Query-Based Subscription for E-Commerce Data Synchronization}
-\newcommand{\authorname}{Jerzy Andrzejewski}
-\newcommand{\authorid}{4142392}
-\newcommand{\degreeprogram}{Master's Thesis in Software Engineering}
-\newcommand{\advisorname}{Aslak Johansen}
-\newcommand{\handindate}{May 2027}
+% Dane dokumentu (Group 12 - Engineering of Innovative Software)
+\newcommand{\thesistitle}{ItsLearning Calendar Alternatives}
+\newcommand{\courseinfo}{Engineering of Innovative Software, Autumn 2026 -- Group 12}
+\newcommand{\universityinfo}{University of Southern Denmark, Odense, Denmark}
 
-% Strona tytułowa wzorowana na example_thesis1 (SDU)
 \newcommand{\maketitlepage}{%
-\begin{titlingpage}
-    \centering
-    \vspace*{2.2cm}
-
-    {\Huge\bfseries \thesistitle \par}
-    
-    \vspace{1.8cm}
-    
-    {\Large \authorname \quad \texttt{\authorid} \par}
-    
-    \vspace{1.4cm}
-    
-    {\large \degreeprogram \par}
-    \vspace{0.35cm}
-    {\large Advisor: \advisorname \par}
-    \vspace{0.35cm}
-    {\large \handindate \par}
-    
-    \vfill
-    
-    % Wrzuć wektorowe logo SDU (sdu-logo.pdf) do katalogu figures/
+\noindent
+\begin{minipage}[c]{0.72\textwidth}
+    {\LARGE\bfseries \thesistitle \par}
+    \vspace{2pt}
+    {\normalsize\bfseries \courseinfo \par}
+    {\small \universityinfo \par}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.25\textwidth}
+    \raggedleft
     \IfFileExists{figures/sdu-logo.pdf}{%
-        \includegraphics[width=0.55\textwidth]{figures/sdu-logo.pdf}%
+        \includegraphics[width=0.95\textwidth]{figures/sdu-logo.pdf}%
     }{%
-        {\Huge\bfseries SDU}%
+        {\Large\bfseries SDU}\\{\footnotesize Syddansk Universitet}
     }
-    
-    \vspace{0.8cm}
-    
-    {\large The Maersk Mc-Kinney Moller Institute \par}
-    {\large University of Southern Denmark \par}
-    
-    \vspace*{1cm}
-\end{titlingpage}
+\end{minipage}
+
+\vspace{6pt}
+\noindent
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l l @{}}
+    \toprule
+    \textbf{Full Name} & \textbf{Student Mail} & \textbf{Exam Number} \\
+    \midrule
+    Anders U. Thomsen & \texttt{Andth22@student.sdu.dk} & 190402617 \\
+    Tobias \O. Andersen & \texttt{toan222@student.sdu.dk} & 190402810 \\
+    Nkwate Fofungtum Ndahseh & \texttt{nkfof25@student.sdu.dk} & 4146368 \\
+    Jerzy Andrzejewski & \texttt{jeand25@student.sdu.dk} & 4142392 \\
+    Rahima Akter Munni & \texttt{ramun25@student.sdu.dk} & 4147295 \\
+    \bottomrule
+\end{tabular*}
+\normalsize
+\vspace{6pt}
 }

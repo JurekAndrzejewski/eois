@@ -1,0 +1,67 @@
+% pre: Concept selection and pitch feedback are established in Chapter 3.
+% post: Details the design, implementation, and empirical testing setup for all three prototypes.
+\chapter{Implementation}
+\label{ch:implementation}
+
+\section{Critical Experience Prototype: Event Monitor}
+\label{sec:cep}
+% pre: Pitch feedback confirmed strong demand for an integrated upcoming-event tracker.
+% post: Describes the Event Monitor widget design and presents SUS evaluation results (N = 4).
+
+One of the identified issues with the current itslearning calendar is the lack of event tracking. On the current calendar the events are placed in the calendar slots, but easily go unnoticed by a lot of students till the week that they are held in. This makes it harder for students to plan for upcoming events, and in some cases can potentially force students to miss them as they might already have made other plans.
+
+A proposed way to fix this issue, the idea of an event monitor came into the picture. This small addition to the calendar would let users of the calendar keep better track of when new events were added to the calendar, as well as let them see the date of the upcoming events. In the proposed first version the user can even jump to the week that the chosen event is placed to better get an idea of the week the event is held.
+
+The \term{Event Monitor} is but a small function added on top of the itslearning calendar in the top right corner to not take up too much space, and potentially covering the calendar days. It is foldable to further make it as convenient as possible, letting the user open it when needed instead of being a constant reminder.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.56\textwidth]{figures/event_monitor.png}
+    \caption{Folded (left) versus unfolded (right) states of the Event Monitor widget.}
+    \label{fig:event_monitor}
+\end{figure}
+
+\subsection{Evaluation Protocol and Results}
+\label{sec:cep_test}
+We ran the Event Monitor test on $N = 4$ SDU students and each participant completed the System Usability Scale (SUS) questionnaire~\cite{brooke1996sus}. We recorded four scores which were $50.0$, $87.5$, $95.0$, and $95.0$, giving a mean of $81.88$ which is above the benchmark of $68$~\cite{sauro2011sus}. Having only four participants, we treated the score as an indication and not as evidence.
+
+We had some feedback from two of our participants regarding the interface. The ``+'' icon looked like it was not clickable, crossed-out holidays (New Year's and Easter) were a little confusing, and the ``–'' icon was unclear for closing the monitor. These problems are discussed in Section~\ref{sec:disc_cep}.
+\FloatBarrier
+\section{Dark Horse: ``Ask itslearning''}
+\label{sec:dark_horse}
+% pre: Incremental improvements to the existing calendar grid are presented in Section 4.1.
+% post: Summarizes the Dark Horse concept, points to the detailed walkthrough in Appendix B, and outlines its evaluation protocol (N = 13 tested, N = 9 SUS).
+
+While the Critical Experience and Functional Prototypes extend the existing calendar grid, the Dark Horse prototype explored a radical alternative.
+Within the course methodology, a Dark Horse is a high-risk prototype that poses a \quoted{What if\dots?} question early in the design process when failure is acceptable~\cite{eis_darkhorse}.
+
+The guiding premise emerged directly from our interviews: students do not inherently want to read a calendar grid; they want an immediate answer to a single question---\term{Do I need to go to campus tomorrow, and when?}
+Accordingly, the Dark Horse asked: \term{What if itslearning simply answered that question proactively?}
+The resulting clickable mobile mock-up, titled \quoted{Ask itslearning}, combines a proactive evening push notification, a prioritized daily overview with source provenance badges, and a natural-language Q\&A assistant.
+The complete six-screen interaction flow and screen-by-screen walkthrough are provided in Appendix~\ref{app:dark_horse}.
+
+\subsection{Evaluation Protocol}
+\label{sec:dh_test}
+The prototype was tested with $13$ SDU students using the Wizard of Oz method~\cite{kelley1984woz}. During each session, one team member acted as the “wizard” and answered questions in the chat, while another took notes. Afterwards, $N = 9$ participantscompleted the SUS questionnaire~\cite{brooke1996sus}. The results are discussed in Section~\ref{sec:disc_dh}.
+
+
+
+\section{Critical Functional Prototype: Calendar Transfer}
+\label{sec:cfp}
+% pre: Experience-focused prototypes (Event Monitor and Dark Horse) are documented.
+% post: Summarizes the functional HTML/CSS/JS Calendar Transfer prototype, points to the step-by-step walkthrough in Appendix C, and defines the six task hypotheses tested on N = 8 students.
+
+The Critical Functional Prototype (CFP) was \term{Calendar Transfer}, an interactive low-fidelity web prototype designed to evaluate a frictionless workflow for exporting and synchronizing the itslearning timetable with external calendar clients such as Google Calendar or Notion Calendar.
+Implemented as an interactive HTML, CSS, and JavaScript application replicating the itslearning calendar interface, the prototype replaces manual \texttt{.ics} link copying with a guided five-step modal workflow featuring provider selection, automatic synchronization toggles, and scoped OAuth permissions.
+The complete step-by-step user flow and interface walkthrough are provided in Appendix~\ref{app:calendar_transfer}.
+
+Moderated usability tests were conducted with $N = 8$ SDU students, followed by the SUS questionnaire~\cite{brooke1996sus}.
+Prior to testing, six task-specific usability hypotheses were formulated:
+\begin{enumerate}
+    \descitem{Discovering export:} Participants will locate the \quoted{Export calendar} button within approximately 10 seconds due to its placement beside \quoted{Add event}.
+    \descitem{Selecting target client:} Because Google Calendar is pre-selected by default, some participants may overlook alternative calendar options.
+    \descitem{Noticing auto-sync:} Some participants may miss the \quoted{Keep my calendar up to date} toggle positioned in the middle of the confirmation modal.
+    \descitem{Permission comprehension:} Most participants will click \quoted{Allow} without carefully reading the OAuth permission scope.
+    \descitem{Confirming export success:} Participants will verify completion by clicking \quoted{Open Google Calendar} rather than stopping at the confirmation dialog.
+    \descitem{Safe cancellation:} Participants will easily locate the \quoted{Cancel} action at any step without fearing partial or corrupted data synchronization.
+\end{enumerate}

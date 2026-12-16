@@ -1,100 +1,56 @@
-\chapter{Introduction}\label{ch:introduction}
-% pre: Reader has read the abstract and table of contents.
-% post: Reader understands the industrial context, problem statement, research questions, approach, terminology, and report structure.
+% pre: Reader knows the project title, course context, and group members.
+% post: Establishes the scheduling trust problem at SDU, the Point of View, and the report scope.
+\chapter{Introduction}
+\label{ch:introduction}
 
-Modern e-commerce\textcolor{red}{TODO reference} systems function as distributed ecosystems of microservices, which require continuous exchange of up-to-date information about products between suppliers, warehouses, centralized sales management systems, and external sales channels. In contrast to classic web applications, in which clients retrieve data on demand using pull-style requests, automated multi-channel sales systems require instantaneous change propagation (\term{push}) to all relevant receiving systems. Delays or inconsistencies in price and stock synchronization lead to a loss of competitiveness of offers or sales of articles that are unavailable in the warehouse.
+At the University of Southern Denmark (SDU), \term{itslearning} is the platform students and instructors use to find out when and where teaching happens.
+Its calendar is meant to be the single place where a student can see their week at a glance.
 
-This master's thesis examines architectural trade-offs between traditional event-based synchronization utilizing HTTP callbacks (\term{webhooks})\textcolor{red}{TODO reference?} and a proposed architecture based on \term{query-driven subscriptions}. This project is being implemented in cooperation with the Polish company SuperMerchant S.A.\textcolor{red}{TODO reference}, developing software used to manage sales in the reseller model. By combining a systematic literature review and an experimental evaluation of two prototypes in a controlled containerized environment, this study defines the performance, resource, and engineering limitations of both approaches. The subsequent sections of this chapter present the industrial context of this project, the adopted work methodology, key terminology used in the report, and a guide to the structure of the entire work.
+In practice, the itslearning calendar introduces significant cognitive overhead, logistical friction, and planning uncertainty.
+Course schedules are frequently fragmented across multiple external portals, including native institutional portals, Google Calendar, course overview pages, and local mobile calendar clients.
+Because data from itslearning does not adhere cleanly to universal calendar format standards, exported information often imports with broken or hardcoded HTML formatting.
 
-\section{Industrial Collaboration and Domain Context}\label{sec:intro:collaboration}
-This thesis is being conducted in collaboration with SuperMerchant S.A., a Polish company from the e-commerce field currently developing a PIM\textcolor{red}{TODO reference}/OMS\textcolor{red}{TODO reference} system for their in-house needs to manage multi-channel resales. In the developed software, this company acts as an intermediary, selling products from numerous independent suppliers and warehouses to external sales platforms across Europe. From the software engineering perspective, this environment has the characteristics of a brownfield-type system, in which a central processing layer must integrate with heterogeneous interfaces from external providers as well as an ever-growing number of internal and external customers.
+Solving this problem is critical to academic productivity.
+Transforming itslearning into a synchronized, transparent, and structured scheduling ecosystem eliminates administrative drag, prevents missed mandatory coursework, and establishes a single source of truth for university schedules.
 
-The specification of the data in reselling is characterized by a high rate of changes in selected product attributes---in particular purchase price, sale price, and available stock---while maintaining the stability of descriptive metadata, such as names, categories, or technical descriptions. Streams of updates from suppliers are emitted irregularly, often generating sudden spikes in load during batch imports of price lists or cyclic stock synchronization. In response to every meaningful update from the supplier, the system needs to recalculate the margin and update affected offers on the sales channels to avoid selling below purchase prices, as well as cancelling orders due to a lack of stock.
+\section{What We Observed}
+\label{sec:observed}
+% pre: Reader understands the general role and friction of the itslearning calendar at SDU.
+% post: Summarizes empirical observations from student needfinding interviews, identifying trust as the core deficit.
 
-The data flow of a typical e-commerce reseller has three steps explained below:
-\begin{enumerate}
-    \descitem{Product modification signal source:} The seller produces a signal carrying data used to change the product in the reseller's database.
-    \descitem{Database and processing layer:} This element acquires the signal, processes it, and stores the results in the database.
-    \descitem{Database clients:} Applications that use the data in the database for operations, such as marketplace updates or analytics.
-\end{enumerate}
+Needfinding interviews were conducted with SDU students across different study programmes and semesters.
+The interviews revealed four recurring scheduling issues:
+\begin{itemize}
+    \descitem{Missing information:} Events frequently lack a room number or building location.
+    \descitem{Overlapping events:} Sessions are double-booked without any indication of priority or mandatory status.
+    \descitem{Uncertain status:} Students cannot tell whether a lecture has been cancelled, rescheduled, or is still taking place.
+    \descitem{Broken exports:} Importing the schedule into Google Calendar or a mobile calendar client exposes raw HTML tags and drops metadata fields.
+\end{itemize}
 
-Direct involvement of the author in the design and implementation processes of the base system at SuperMerchant S.A. provides deep insight into the actual operational requirements, volume of data, and architectural constraints encountered in industrial practice.
+Consequently, students cross-check course pages, emails, and group chats to confirm information that the calendar should already provide.
+Our primary insight is that the core problem is less about missing information and more about missing trust.
+Even when the calendar entry is accurate, students cannot verify whether it is current, so they verify it through external channels anyway.
 
-\section{Problem Statement}\label{sec:intro:statement}
+\section{Point of View}
+\label{sec:pov}
+% pre: Empirical needfinding observations and the core trust insight are established.
+% post: Defines the actionable Point of View statement and the overarching How Might We guiding question.
 
-\subsection{Restrictions in Traditional Synchronization Based on Webhooks}\label{sec:intro:statement:restrictions}
-In the current production system at SuperMerchant S.A., similarly to most modern integration architectures in e-commerce, propagation of changes from the database layer to clients is performed using an architecture based on REST APIs, HTTP callback requests (\term{webhooks}), and message brokers. In this model, the central processing layer publishes events after saving to the database, and dedicated dispatch mechanisms send \commandname{HTTP POST} requests to the registered endpoints of individual clients.
-
-Although the webhook approach allows for asynchronous functionality and is widely supported, in environments with a large number of consumers and diverse filtration rules, it exposes three main engineering problems:
-\begin{enumerate}
-    \descitem{Network overhead and multi-hop delays:} Propagation of a single product update involves many intermediate layers---starting with saving in the database, through serialization and queueing in the message broker, up to HTTP connections with individual customers. Under conditions of sudden spikes in the number of updates, overhead connected to the HTTP protocol and serialization makes end-to-end latency even larger.
-    \descitem{Tight coupling and rigidity of server-side logic:} Rules defining which changes should trigger different notifications are implemented directly in the processing layer code. As a result, every change in the business requirements of existing clients or connecting a new consumer with different filtering needs requires modification of the server-side code, rewriting tests, and a full implementation and deployment cycle.
-    \descitem{Overfetching and unnecessary calls:} When the filtering rules on the server side are too general, consumers receive notifications about changes that are irrelevant to their business logic. Consequently, this wastes network bandwidth and computing resources on both sides of the communication chain.
-\end{enumerate}
-
-\subsection{Query-Based Subscription Approach and Its Compromises}\label{sec:intro:statement:qbsapproach}
-An alternative solution explored in this work is to shift the responsibility for defining trigger conditions from the server to clients by using \term{query-based subscriptions}. In this architecture, clients do not wait for server-side predefined events, but instead register declarative queries defined in a domain query language, precisely declaring predicates on product attributes.
-
-The processing layer on the server takes on the role of a matching engine---every product update is evaluated against the set of active subscription queries, and a notification is sent only to those clients whose predicates are met. From the perspective of software engineering, this inversion of control eliminates the need to modify server-side code when adding new consumers.
-
-However, the introduction of query-based subscriptions comes with a fundamental performance trade-off. Instead of executing simple, static logic for dispatching events, the server needs to constantly parse queries and evaluate complex conditional expressions for every incoming message against possibly hundreds or thousands of active subscriptions. This moves the bottleneck from the network layer to the server's CPU and memory.\textcolor{red}{TODO possibly change after SLR finish} The literature and industry practice lack clear, empirical guidelines specifying at what load parameters and number of subscribers the benefit of reducing network overhead and code complexity exceeds the cost of continuous query evaluation.
-
-\subsection{Research Questions}\label{sec:intro:statement:researchquestions}
-To investigate the described architectural trade-off and formulate decision criteria for e-commerce synchronization systems, the following main research question was formulated:
-
+Based on these findings, we defined our Point of View (POV) as follows:
 \begin{quote}
-    \textbf{RQ:} \textit{How does a query-based subscription architecture compare to a webhook-based event-driven architecture for e-commerce data synchronization?}
+\quoted{An SDU student needs a quick and reliable way to know whether, when, and where they have to be on campus, because the itslearning calendar is often incomplete, overlapping, or out of date, which forces them to double-check across several other channels.}
 \end{quote}
 
-This main question is decomposed into three subquestions addressing specific evaluation criteria:
-\begin{enumerate}
-    \descitem{RQ1:} How does the end-to-end data propagation latency differ between the two architectures under varying data modification rates?
-    \descitem{RQ2:} What are the differences in CPU and memory utilization between the query-based and REST-based systems when processing equivalent data update workloads?
-    \descitem{RQ3:} How do the two architectures compare in terms of system complexity and development effort when introducing new data consumers or modifying existing data parameters?
-\end{enumerate}
+This POV led to our guiding question: \term{How might we redesign the itslearning scheduling experience so SDU students can verify schedule changes and identify mandatory activities at a glance?}
 
-\section{Approach and Scope}\label{sec:intro:approachscope}
-To provide reliable answers to research questions \textbf{RQ1--RQ3}\textcolor{red}{reference?}, this study adopts the methodology of \term{Design Science Research}, combining a systematic literature review with controlled comparative experiments on two functional software prototypes.
+\section{Scope}
+\label{sec:scope}
+% pre: The POV and guiding research question are formulated.
+% post: Defines project boundaries and provides a reading guide for Chapters 2 through 6.
 
-The first area of focus is a structured literature review conducted according to Kitchenham and Charters\textcolor{red}{reference}. The review covers five topic areas corresponding to the key aspects of the problem:
-\begin{enumerate}
-    \item Query-based subscription architectures and matching engines.
-    \item A comparison of webhook, polling, and publish-subscribe patterns in API integrations.
-    \item Methods of measuring end-to-end latency and resource consumption in distributed systems.
-    \item Metrics of software complexity and architectural modifiability.
-    \item Designing domain-specific languages and the cost of parsing them.
-\end{enumerate}
-The findings from the literature provide the theoretical foundation for designing the subscription system and selecting evaluation metrics.
-
-The second area of focus is the development and experimental evaluation of two functionally equivalent prototypes implementing the same e-commerce data flow:
-\begin{enumerate}
-    \descitem{Baseline System:} This reflects the production architecture at SuperMerchant S.A. It consists of a data ingestion layer, a relational database, and an application layer. The solution developed in the company uses different technologies, whereas this study proposes a solution with the same logic fully developed in the \packagename{Go}\textcolor{red}{todo reference} programming language.
-    \descitem{Query-Based Subscription Remodel:} A redesigned architecture separating the subscription logic from the server-side code. This system is also developed in the \packagename{Go} programming language.\textcolor{red}{todo needs more after system fully developed}
-\end{enumerate}
-
-The development process is organized in a hybrid model. The first sequential phase includes an analysis of the production system, a literature review, specifying requirements, and DSL design. This initial phase is followed by three iterative cycles of design, implementation, and evaluation, allowing for the identification of bottlenecks in early measurements and improvements in subsequent iterations.
-
-To ensure full repeatability of the experiments and to eliminate any dependencies on confidential SuperMerchant S.A. data or possible instability in network connectivity, both prototypes are run in isolated \packagename{Docker}\textcolor{red}{todo reference} containers. The test load is generated by a deterministic event simulator that reproduces realistic e-commerce update patterns under a controlled number of active consumers. The issues of recovering event history after a broker crash, OAuth2 authentication on the side of external systems, and graphical user interfaces remain outside the scope of this study.
-
-\section{Terminology}\label{sec:intro:terminology}
-To clarify the terms used throughout the report, key domain and project concepts are defined below:
-\begin{enumerate}
-    \descitem{E-commerce Data Synchronization:} The process of continuously synchronizing product attributes, in particular prices and stock levels, between a central database of the seller and external platforms or internal services.
-    \descitem{Webhook-Based Architecture:} An event-driven integration pattern in which the server, after detecting a predefined change, initiates an asynchronous \commandname{HTTP POST} request to a URL registered by the customer.
-    \descitem{Query-Based Subscription:} A content-based publish-subscribe communication mechanism in which the consumer registers filtering queries on the server, and notifications are generated dynamically only for data changes that meet the query's conditions.
-    \descitem{End-to-End Propagation Latency:} The time elapsed between receiving a product update signal and receiving the corresponding notification by the subscribing client.
-\end{enumerate}
-
-\section{Reading Guide}\label{sec:intro:readingguide}
-The remainder of this thesis is divided into ten chapters reflecting the research and engineering project lifecycle:
-\begin{itemize}
-    \descitem{Chapter~\ref{ch:process} (Process):} Presents the work schedule, a comparison between the initial plan and actual project progress, the iterative methodology based on Design Science Research, and the collaboration with SuperMerchant S.A.
-    \descitem{Chapter~\ref{ch:related_work} (Related Work):} Documents the protocol and results of the systematic literature review, synthesizing the current state of knowledge regarding subscription engines, webhook architectures, performance evaluation, software complexity, and DSL parsing.
-    \descitem{Chapter~\ref{ch:requirements} (Requirements):} Specifies the functional and non-functional requirements for the designed system.
-    \descitem{Chapter~\ref{ch:analysis} (Analysis):}
-    \descitem{Chapter~\ref{ch:design} (Design):}
-    \descitem{Chapter~\ref{ch:implementation} (Implementation):}
-    \descitem{Chapter~\ref{ch:evaluation} (Evaluation):}
-    \descitem{Chapter~\ref{ch:discussion} (Discussion):}
-    \descitem{Chapter~\ref{ch:future_work} (Future Work) and Chapter~\ref{ch:conclusion} (Conclusion):}
-\end{itemize}
+This project focuses on how schedule information is presented to students and how it synchronizes with external calendar applications.
+It does not cover the administrative workflow by which instructors report schedule changes, which we revisit in Chapter~\ref{ch:discussion}.
+Chapter~\ref{ch:related_work} examines existing calendar solutions used by SDU students.
+Chapter~\ref{ch:design} details our ideation process and pitch feedback.
+Chapter~\ref{ch:implementation} presents our three prototypes and testing protocols.
+Chapter~\ref{ch:discussion} reflects on our methodology, evaluation results, and limitations, and Chapter~\ref{ch:conclusion} concludes the report.
